@@ -70,7 +70,7 @@ export const hero = {
   lead: ['企画・設計から開発、', '運用・保守まで。'],
   primaryCta: { href: '#contact', label: 'お問い合わせ' },
   secondaryCta: { href: '#works', label: '制作実績を見る' },
-  scroll: { href: '#service', label: 'Scroll', ariaLabel: 'サービスへ進む' },
+  scroll: { href: '#service', label: 'Scroll', srLabel: '（サービスへ進む）' },
   photo: {
     pc: heroPc,
     sp: heroSp,

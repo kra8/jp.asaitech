@@ -2,7 +2,7 @@
 # 一時的なスクリプト（PR 作成前に削除する）
 set -uo pipefail
 cd "$GITHUB_WORKSPACE"
-OUT=artifacts
+OUT="$RUNNER_TEMP/artifacts"
 mkdir -p "$OUT"
 REPORT="$OUT/report.md"
 step() { echo "::group::$1"; echo "## $1" >> "$REPORT"; }
@@ -32,10 +32,10 @@ log "node -v: $(node -v) / pnpm -v: $(pnpm -v)"
 endstep
 
 step "Dependencies"
-if [ ! -f pnpm-lock.yaml ]; then
+if ! grep -q '"globals"' package.json; then
   pnpm add astro@latest @tailwindcss/vite@latest tailwindcss@latest sharp@latest 2>&1 | tail -30
   pnpm add -D @astrojs/check@latest typescript@^6 prettier@latest prettier-plugin-astro@latest \
-    eslint@latest @eslint/js@latest typescript-eslint@latest eslint-plugin-astro@latest @playwright/test@latest 2>&1 | tail -30
+    @types/node@latest globals@latest eslint@latest @eslint/js@latest typescript-eslint@latest eslint-plugin-astro@latest @playwright/test@latest 2>&1 | tail -30
 fi
 pnpm install 2>&1 | tail -30
 pnpm ls --depth 0 | tee -a "$REPORT"
@@ -71,6 +71,8 @@ done
 step "Build output"
 ls -la dist dist/_astro 2>&1 | head -80 | tee "$OUT/dist-ls.txt"
 log "font files: $(find dist -name '*.woff2' | wc -l)"
+find dist -name '*.woff2' -exec ls -la {} \; | sort -k5 -n | tail -12 | tee -a "$REPORT"
+log "html bytes: $(wc -c < dist/index.html) gzip: $(gzip -c dist/index.html | wc -c)"
 find dist -name '*.woff2' | head -5
 du -sh dist/_astro 2>/dev/null | tee -a "$REPORT"
 cat dist/robots.txt dist/sitemap.xml 2>&1 | tee -a "$REPORT"

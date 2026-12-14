@@ -1,7 +1,7 @@
 ---
 /**
  * キャプション付きの写真。スクロールで表示されるときにふわっと現れる。
- * 比率とトリミング位置は呼び出し側から指定する。
+ * 比率とトリミング位置は、呼び出し側の CSS でルート要素に --ratio / --position を指定する。
  */
 import { Picture } from 'astro:assets';
 
@@ -9,10 +9,6 @@ import type { Photo } from '../content/site';
 
 interface Props {
   photo: Photo;
-  /** CSS の aspect-ratio（例: "4 / 5"） */
-  ratio: string;
-  /** CSS の object-position */
-  position?: string;
   widths: number[];
   sizes: string;
   bordered?: boolean;
@@ -21,8 +17,6 @@ interface Props {
 
 const {
   photo,
-  ratio,
-  position = '50% 50%',
   widths,
   sizes,
   bordered = false,
@@ -30,7 +24,7 @@ const {
 } = Astro.props;
 ---
 
-<figure class:list={['photo', className]} style={{ '--ratio': ratio, '--position': position }}>
+<figure class:list={['photo', className]}>
   <div class:list={['frame reveal-photo', { bordered }]}>
     <Picture
       src={photo.src}
@@ -38,7 +32,7 @@ const {
       widths={widths}
       sizes={sizes}
       formats={['avif', 'webp']}
-      quality={80}
+      quality={70}
       loading="lazy"
       decoding="async"
     />
@@ -48,7 +42,7 @@ const {
 
 <style>
   .frame {
-    aspect-ratio: var(--ratio);
+    aspect-ratio: var(--ratio, auto);
   }
 
   .bordered {
@@ -59,7 +53,7 @@ const {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: var(--position);
+    object-position: var(--position, 50% 50%);
   }
 
   .caption {

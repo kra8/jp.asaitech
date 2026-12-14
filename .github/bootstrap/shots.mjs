@@ -1,3 +1,4 @@
+/* eslint-disable */
 import { chromium } from '@playwright/test';
 const out = process.argv[2];
 const sizes = { pc: [1440, 900], tab: [834, 1112], sp: [390, 844] };

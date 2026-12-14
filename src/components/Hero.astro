@@ -17,8 +17,9 @@ import ArtDirectedImage from './ArtDirectedImage.astro';
     />
   </div>
   <p class="caption">{hero.photo.caption}</p>
-  <a class="cue" href={hero.scroll.href} aria-label={hero.scroll.ariaLabel} data-hero-cue>
+  <a class="cue" href={hero.scroll.href} data-hero-cue>
     <span>{hero.scroll.label}</span>
+    <span class="sr-only">{hero.scroll.srLabel}</span>
     <i aria-hidden="true"></i>
   </a>
   <div class="copy" data-hero-copy>

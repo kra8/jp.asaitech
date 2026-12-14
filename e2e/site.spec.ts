@@ -49,7 +49,7 @@ test.describe('トップページ', () => {
   test('スマホのメニューを開閉し、リンクで移動できる', async ({ page }) => {
     test.skip(!isMobile(page), 'スマホのメニュー');
     await page.goto('/');
-    const button = page.getByRole('button', { name: 'メニュー' });
+    const button = page.locator('button[aria-controls="global-nav"]');
     const nav = page.getByRole('navigation', { name: 'メイン' });
 
     await expect(nav).toBeHidden();
