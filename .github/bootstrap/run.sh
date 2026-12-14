@@ -34,13 +34,14 @@ endstep
 step "Dependencies"
 if [ ! -f pnpm-lock.yaml ]; then
   pnpm add astro@latest @tailwindcss/vite@latest tailwindcss@latest sharp@latest 2>&1 | tail -30
-  pnpm add -D @astrojs/check@latest typescript@latest prettier@latest prettier-plugin-astro@latest \
+  pnpm add -D @astrojs/check@latest typescript@^6 prettier@latest prettier-plugin-astro@latest \
     eslint@latest @eslint/js@latest typescript-eslint@latest eslint-plugin-astro@latest @playwright/test@latest 2>&1 | tail -30
 fi
 pnpm install 2>&1 | tail -30
 pnpm ls --depth 0 | tee -a "$REPORT"
 pnpm outdated 2>&1 | tee -a "$REPORT" || true
 pnpm view astro peerDependencies engines --json 2>/dev/null | head -20
+log "typescript latest: $(pnpm view typescript version)"
 pnpm view @astrojs/check peerDependencies --json | tee -a "$REPORT"
 pnpm view typescript-eslint peerDependencies --json | tee -a "$REPORT"
 pnpm view eslint-plugin-astro peerDependencies --json | tee -a "$REPORT"
@@ -92,7 +93,7 @@ for preset in mobile desktop; do
   extra=""; [ "$preset" = desktop ] && extra="--preset=desktop"
   pnpm dlx lighthouse@latest http://localhost:4321/ $extra --quiet --chrome-flags="--headless=new --no-sandbox" \
     --output=json --output=html --output-path="$OUT/lighthouse-$preset" > "$OUT/lh-$preset.log" 2>&1
-  jq -r '"'"$preset"': " + ([.categories[] | "\(.title)=\(.score*100|round)"] | join(" ")) + " LCP=" + .audits["largest-contentful-paint"].displayValue + " CLS=" + .audits["cumulative-layout-shift"].displayValue + " TBT=" + .audits["total-blocking-time"].displayValue' "$OUT/lighthouse-$preset.report.json" | tee -a "$REPORT"
+  jq -r '"'"$preset"': " + ([.categories[] | "\(.title)=\((.score // 0)*100|round)"] | join(" ")) + " LCP=" + .audits["largest-contentful-paint"].displayValue + " CLS=" + .audits["cumulative-layout-shift"].displayValue + " TBT=" + .audits["total-blocking-time"].displayValue' "$OUT/lighthouse-$preset.report.json" | tee -a "$REPORT"
   jq -r '.audits | to_entries[] | select(.value.score != null and .value.score < 0.9 and .value.scoreDisplayMode != "informative") | "  - \(.key): \(.value.score) \(.value.displayValue // "")"' "$OUT/lighthouse-$preset.report.json" | tee -a "$REPORT"
 done
 endstep
