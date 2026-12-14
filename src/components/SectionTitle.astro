@@ -10,7 +10,9 @@ const { id, en, ja, class: className } = Astro.props;
 ---
 
 <h2 class:list={['title', className]} id={id}>
-  <span class="en" lang="en">{en}</span>
+  <span class="en" lang="en">
+    {en}
+  </span>
   <span class="ja">{ja}</span>
 </h2>
 

@@ -51,16 +51,12 @@ const fallback = pcSources.at(-1)!.image;
 ---
 
 <picture>
-  {
-    spSources.map(({ type, image }) => (
-      <source media={compactMedia} type={type} srcset={image.srcSet.attribute} sizes={sizes} />
-    ))
-  }
-  {
-    pcSources.map(({ type, image }) => (
-      <source type={type} srcset={image.srcSet.attribute} sizes={sizes} />
-    ))
-  }
+  {spSources.map(({ type, image }) => (
+    <source media={compactMedia} type={type} srcset={image.srcSet.attribute} sizes={sizes} />
+  ))}
+  {pcSources.map(({ type, image }) => (
+    <source type={type} srcset={image.srcSet.attribute} sizes={sizes} />
+  ))}
   <img
     class={className}
     src={fallback.src}

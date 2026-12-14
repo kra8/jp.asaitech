@@ -18,10 +18,15 @@ const [leadText, ...leadPhrases] = contact.lead;
     <div class="reveal">
       <SectionTitle id="contact-heading" en="Contact" ja="お問い合わせ" />
       <p class="lead">
-        {leadText}{leadPhrases.map((phrase) => <span class="inline-block">{phrase}</span>)}
+        {leadText}
+        {leadPhrases.map((phrase) => (
+          <span class="inline-block">{phrase}</span>
+        ))}
       </p>
       <ul class="assurances">
-        {contact.assurances.map((item) => <li>{item}</li>)}
+        {contact.assurances.map((item) => (
+          <li>{item}</li>
+        ))}
       </ul>
     </div>
     <div class="reveal">
@@ -30,7 +35,8 @@ const [leadText, ...leadPhrases] = contact.lead;
       </a>
       <p class="note">{contact.note}</p>
       <a class="compose" href={composeHref} data-analytics-click={analyticsEvents.mailtoClick}>
-        {contact.composeLabel}<span aria-hidden="true">→</span>
+        {contact.composeLabel}
+        <span aria-hidden="true">→</span>
       </a>
     </div>
   </div>

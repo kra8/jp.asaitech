@@ -6,15 +6,15 @@ Astro で書いた 1 ページの静的サイトを、GitHub Actions でビル�
 
 ## 技術構成
 
-| 用途                          | 採用技術                                               |
-| ----------------------------- | ------------------------------------------------------ |
-| サイト                        | Astro（静的出力）・TypeScript                          |
-| スタイル                      | Tailwind CSS（`@tailwindcss/vite`）＋ コンポーネント単位の scoped style |
-| 画像・フォント                | `astro:assets`（AVIF / WebP・レスポンシブ画像）、Astro Fonts（Google Fonts をビルド時に取得して自前配信） |
-| 開発環境                      | mise（Node.js・pnpm のバージョンとタスク）、pnpm       |
-| 静的解析                      | Prettier、ESLint、`astro check`                        |
-| E2E テスト                    | Playwright                                             |
-| CI / 公開                     | GitHub Actions、GitHub Pages                           |
+| 用途           | 採用技術                                                                                                  |
+| -------------- | --------------------------------------------------------------------------------------------------------- |
+| サイト         | Astro（静的出力）・TypeScript                                                                             |
+| スタイル       | Tailwind CSS（`@tailwindcss/vite`）＋ コンポーネント単位の scoped style                                   |
+| 画像・フォント | `astro:assets`（AVIF / WebP・レスポンシブ画像）、Astro Fonts（Google Fonts をビルド時に取得して自前配信） |
+| 開発環境       | mise（Node.js・pnpm のバージョンとタスク）、pnpm                                                          |
+| 静的解析       | Prettier、ESLint、`astro check`                                                                           |
+| E2E テスト     | Playwright                                                                                                |
+| CI / 公開      | GitHub Actions、GitHub Pages                                                                              |
 
 正確なバージョンは `mise.toml`（Node.js・pnpm）と `package.json` / `pnpm-lock.yaml`（npm パッケージ）を参照してください。
 
@@ -35,17 +35,17 @@ mise run install # pnpm-lock.yaml どおりに依存パッケージを入れる
 
 ### よく使うコマンド
 
-| コマンド               | 内容                                                         |
-| ---------------------- | ------------------------------------------------------------ |
-| `mise run dev`         | 開発サーバー（<http://localhost:4321/>）                     |
-| `mise run build`       | `dist/` に本番ビルド                                         |
-| `mise run preview`     | ビルド結果を配信                                             |
-| `mise run format`      | Prettier で整形                                              |
-| `mise run lint`        | ESLint                                                       |
-| `mise run typecheck`   | `astro check`                                                |
-| `mise run check`       | 整形の確認・Lint・型チェック・ビルドをまとめて実行（CI と同じ） |
-| `mise run test:e2e`    | ビルドして Playwright で E2E テスト（初回は `mise exec -- playwright install chromium`） |
-| `mise tasks`           | タスクの一覧                                                 |
+| コマンド             | 内容                                                                                     |
+| -------------------- | ---------------------------------------------------------------------------------------- |
+| `mise run dev`       | 開発サーバー（<http://localhost:4321/>）                                                 |
+| `mise run build`     | `dist/` に本番ビルド                                                                     |
+| `mise run preview`   | ビルド結果を配信                                                                         |
+| `mise run format`    | Prettier で整形                                                                          |
+| `mise run lint`      | ESLint                                                                                   |
+| `mise run typecheck` | `astro check`                                                                            |
+| `mise run check`     | 整形の確認・Lint・型チェック・ビルドをまとめて実行（CI と同じ）                          |
+| `mise run test:e2e`  | ビルドして Playwright で E2E テスト（初回は `mise exec -- playwright install chromium`） |
+| `mise tasks`         | タスクの一覧                                                                             |
 
 タスクは `mise.toml` だけで定義しています（`package.json` に scripts はありません）。
 `node_modules/.bin` は mise が PATH に追加するので、`mise exec -- astro --help` のように各ツールを直接呼べます。
@@ -54,10 +54,10 @@ mise run install # pnpm-lock.yaml どおりに依存パッケージを入れる
 
 ### 環境変数
 
-| 変数                       | 用途                                                                 |
-| -------------------------- | -------------------------------------------------------------------- |
+| 変数                       | 用途                                                                                   |
+| -------------------------- | -------------------------------------------------------------------------------------- |
 | `PUBLIC_GA_MEASUREMENT_ID` | GA4 の測定 ID。未設定ならタグを出力しない。本番は GitHub の Repository variable で設定 |
-| `SITE_URL` / `BASE_PATH`   | 公開 URL の上書き（既定は `https://asai.work` と `/`）。通常は設定不要 |
+| `SITE_URL` / `BASE_PATH`   | 公開 URL の上書き（既定は `https://asai.work` と `/`）。通常は設定不要                 |
 
 ローカルで GA4 を確認するときは `.env.example` を `.env` にコピーして値を入れます。
 

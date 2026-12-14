@@ -10,7 +10,9 @@ const contactLink = navItems.find((item) => item.href === '#contact')!;
 ---
 
 <div class="bar" aria-hidden="true" data-contact-bar>
-  <a href={contactLink.href} tabindex="-1">{contactLink.label}</a>
+  <a href={contactLink.href} tabindex="-1">
+    {contactLink.label}
+  </a>
 </div>
 
 <script>

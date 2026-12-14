@@ -27,7 +27,11 @@ for (const [name, [width, height]] of Object.entries(sizes)) {
       await page.evaluate(() => scrollTo(0, 0));
       await page.waitForTimeout(600);
       await page.screenshot({ path: `${out}/impl-${name}-full.png`, fullPage: true });
-      const sw = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth, document.documentElement.scrollHeight]);
+      const sw = await page.evaluate(() => [
+        document.documentElement.scrollWidth,
+        innerWidth,
+        document.documentElement.scrollHeight,
+      ]);
       console.log(name, 'scroll', sw, 'errors', errors);
     } else {
       await page.screenshot({ path: `${out}/impl-${name}-fv-motion.png` });

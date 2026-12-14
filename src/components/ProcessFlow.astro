@@ -5,23 +5,25 @@ const { process } = service;
 ---
 
 <div class="flow reveal" data-flow>
-  <span class="flow-label label-en" lang="en">{process.label}</span>
+  <span class="flow-label label-en" lang="en">
+    {process.label}
+  </span>
   <ol aria-label={process.ariaLabel}>
-    {
-      process.steps.map((step) => (
-        <li
-          data-loop-from={step.title === process.loop.from ? '' : undefined}
-          data-loop-to={step.title === process.loop.to ? '' : undefined}
-          class:list={{ current: step.title === process.loop.to }}
-        >
-          <i aria-hidden="true" />
-          <b>{step.title}</b>
-          <span>{step.body}</span>
-        </li>
-      ))
-    }
+    {process.steps.map((step) => (
+      <li
+        data-loop-from={step.title === process.loop.from ? '' : undefined}
+        data-loop-to={step.title === process.loop.to ? '' : undefined}
+        class:list={{ current: step.title === process.loop.to }}
+      >
+        <i aria-hidden="true" />
+        <b>{step.title}</b>
+        <span>{step.body}</span>
+      </li>
+    ))}
   </ol>
-  <p class="loop" data-loop><span>{process.loop.label}</span></p>
+  <p class="loop" data-loop>
+    <span>{process.loop.label}</span>
+  </p>
 </div>
 
 <script>

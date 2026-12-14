@@ -10,12 +10,19 @@ const year = new Date().getFullYear();
     <div class="row">
       <Logo />
       <nav aria-label="フッター">
-        {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+        {navItems.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))}
       </nav>
     </div>
     <div class="small">
-      <p>{site.location.region}{site.location.locality}</p>
-      <p>© {year} {site.name}</p>
+      <p>
+        {site.location.region}
+        {site.location.locality}
+      </p>
+      <p>
+        © {year} {site.name}
+      </p>
     </div>
   </div>
 </footer>

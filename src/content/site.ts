@@ -31,7 +31,8 @@ export const site = {
     'AsaiTech（アサイテック）は、京都府木津川市を拠点とする朝井鴻輝の個人事業です。Webサイト制作、業務システム開発、アプリ開発、AI導入・活用支援、運用・保守まで。オンラインで全国からのご依頼に対応しています。',
   locale: 'ja_JP',
   location: { region: '京都府', locality: '木津川市' },
-  ogImageAlt: '木々の緑を背にしたシェットランド・シープドッグの写真と「Webサイト制作とシステム開発。」の文字',
+  ogImageAlt:
+    '木々の緑を背にしたシェットランド・シープドッグの写真と「Webサイト制作とシステム開発。」の文字',
 } as const;
 
 export const contact = {
@@ -79,11 +80,7 @@ export const hero = {
 } as const;
 
 export type IllustrationName =
-  | 'website'
-  | 'business-system'
-  | 'ai-integration'
-  | 'mobile-app'
-  | 'operation';
+  'website' | 'business-system' | 'ai-integration' | 'mobile-app' | 'operation';
 
 export interface ServiceItem {
   label: string;

@@ -16,7 +16,9 @@ const links = [externalLinks.github, externalLinks.zenn];
         <p class="who">
           <span class="role">{about.role}</span>
           <span class="name">{about.name}</span>
-          <span class="roman" lang="en">{about.nameRoman}</span>
+          <span class="roman" lang="en">
+            {about.nameRoman}
+          </span>
         </p>
         <p class="lead">{about.lead}</p>
       </div>
@@ -29,7 +31,9 @@ const links = [externalLinks.github, externalLinks.zenn];
       />
 
       <div class="text text-1 reveal">
-        {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        {about.paragraphs.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
       </div>
 
       <Photo
@@ -46,39 +50,43 @@ const links = [externalLinks.github, externalLinks.zenn];
       />
 
       <div class="text text-2 reveal">
-        {about.paragraphsAfter.map((paragraph) => <p>{paragraph}</p>)}
+        {about.paragraphsAfter.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
       </div>
     </div>
 
     <div class="skills reveal">
       <div>
-        <p class="skills-label" lang="en">Expertise</p>
+        <p class="skills-label" lang="en">
+          Expertise
+        </p>
         <ul class="expertise">
-          {about.expertise.map((item) => <li>{item}</li>)}
+          {about.expertise.map((item) => (
+            <li>{item}</li>
+          ))}
         </ul>
       </div>
       <div>
-        <p class="skills-label" lang="en">Technology</p>
+        <p class="skills-label" lang="en">
+          Technology
+        </p>
         <dl class="technology" lang="en">
-          {
-            about.technology.map(({ area, items }) => (
-              <div>
-                <dt>{area}</dt>
-                <dd>{items}</dd>
-              </div>
-            ))
-          }
+          {about.technology.map(({ area, items }) => (
+            <div>
+              <dt>{area}</dt>
+              <dd>{items}</dd>
+            </div>
+          ))}
         </dl>
         <p class="links">
-          {
-            links.map((link) => (
-              <a href={link.url} target="_blank" rel="noopener" lang="en">
-                {link.label}
-                <i aria-hidden="true">↗</i>
-                <span class="sr-only">（新しいタブで開きます）</span>
-              </a>
-            ))
-          }
+          {links.map((link) => (
+            <a href={link.url} target="_blank" rel="noopener" lang="en">
+              {link.label}
+              <i aria-hidden="true">↗</i>
+              <span class="sr-only">（新しいタブで開きます）</span>
+            </a>
+          ))}
         </p>
       </div>
     </div>

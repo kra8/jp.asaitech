@@ -31,44 +31,50 @@ const { partnership } = service;
       <p class="reveal">{service.intro}</p>
     </div>
 
-    {
-      groups.map(({ size, items }) => (
-        <div class={`${size}s`}>
-          {items.map((item, index) => {
-            const Illustration = illustrations[item.illustration];
-            return (
-              <div class:list={['item', size, { reversed: index % 2 === 1 }, 'reveal']}>
-                <h3>
-                  <span class="label label-en" lang="en">
-                    {item.label}
-                  </span>
-                  {item.title}
-                </h3>
-                <div class="art">
-                  <Illustration class="illustration" aria-hidden="true" focusable="false" />
-                </div>
-                <div class="desc">
-                  <p>{item.body}</p>
-                  <p class="tags">{item.tags.join('／')}</p>
-                </div>
+    {groups.map(({ size, items }) => (
+      <div class={`${size}s`}>
+        {items.map((item, index) => {
+          const Illustration = illustrations[item.illustration];
+          return (
+            <div class:list={['item', size, { reversed: index % 2 === 1 }, 'reveal']}>
+              <h3>
+                <span class="label label-en" lang="en">
+                  {item.label}
+                </span>
+                {item.title}
+              </h3>
+              <div class="art">
+                <Illustration class="illustration" aria-hidden="true" focusable="false" />
               </div>
-            );
-          })}
-        </div>
-      ))
-    }
+              <div class="desc">
+                <p>{item.body}</p>
+                <p class="tags">{item.tags.join('／')}</p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    ))}
 
     <ProcessFlow />
 
     <div class="partnership reveal">
       <div>
-        <span class="label label-en" lang="en">{partnership.label}</span>
-        <h3>{partnership.title.map((phrase) => <span class="inline-block">{phrase}</span>)}</h3>
+        <span class="label label-en" lang="en">
+          {partnership.label}
+        </span>
+        <h3>
+          {partnership.title.map((phrase) => (
+            <span class="inline-block">{phrase}</span>
+          ))}
+        </h3>
       </div>
       <div class="partnership-body">
         <p>{partnership.body}</p>
         <ul class="areas">
-          {partnership.areas.map((area) => <li>{area}</li>)}
+          {partnership.areas.map((area) => (
+            <li>{area}</li>
+          ))}
         </ul>
         <p class="note">{partnership.note}</p>
       </div>

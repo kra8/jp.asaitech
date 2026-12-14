@@ -20,21 +20,19 @@ import Logo from './Logo.astro';
       <span data-menu-label>メニュー</span>
     </button>
     <nav class="nav" id="global-nav" aria-label="メイン">
-      {
-        navItems.map((item) =>
-          item.href === '#contact' ? (
-            <a
-              class="nav-contact"
-              href={item.href}
-              data-analytics-click={analyticsEvents.navContactClick}
-            >
-              {item.label}
-            </a>
-          ) : (
-            <a href={item.href}>{item.label}</a>
-          ),
-        )
-      }
+      {navItems.map((item) =>
+        item.href === '#contact' ? (
+          <a
+            class="nav-contact"
+            href={item.href}
+            data-analytics-click={analyticsEvents.navContactClick}
+          >
+            {item.label}
+          </a>
+        ) : (
+          <a href={item.href}>{item.label}</a>
+        ),
+      )}
     </nav>
   </div>
 </header>

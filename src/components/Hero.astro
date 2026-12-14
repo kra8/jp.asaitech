@@ -23,10 +23,14 @@ import ArtDirectedImage from './ArtDirectedImage.astro';
   </a>
   <div class="copy" data-hero-copy>
     <h1 class="heading reveal" id="hero-heading">
-      {hero.heading.map((phrase) => <span class="inline-block">{phrase}</span>)}
+      {hero.heading.map((phrase) => (
+        <span class="inline-block">{phrase}</span>
+      ))}
     </h1>
     <p class="lead reveal">
-      {hero.lead.map((phrase) => <span class="inline-block">{phrase}</span>)}
+      {hero.lead.map((phrase) => (
+        <span class="inline-block">{phrase}</span>
+      ))}
     </p>
     <div class="actions reveal">
       <a
@@ -35,7 +39,8 @@ import ArtDirectedImage from './ArtDirectedImage.astro';
         data-analytics-click={analyticsEvents.heroCtaClick}
         data-hero-cta
       >
-        {hero.primaryCta.label}<span aria-hidden="true">→</span>
+        {hero.primaryCta.label}
+        <span aria-hidden="true">→</span>
       </a>
       <a
         class="text-link"

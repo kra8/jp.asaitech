@@ -14,7 +14,9 @@ function revealOnScroll() {
     (entries) => {
       entries
         .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => items.indexOf(a.target as HTMLElement) - items.indexOf(b.target as HTMLElement))
+        .sort(
+          (a, b) => items.indexOf(a.target as HTMLElement) - items.indexOf(b.target as HTMLElement),
+        )
         .forEach((entry, order) => {
           const el = entry.target as HTMLElement;
           const base = hero?.contains(el) ? 0.35 : 0;

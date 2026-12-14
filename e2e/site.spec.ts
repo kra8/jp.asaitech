@@ -12,7 +12,9 @@ test.describe('トップページ', () => {
 
     await page.goto('/');
     await expect(page).toHaveTitle(/AsaiTech/);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Webサイト制作とシステム開発。');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'Webサイト制作とシステム開発。',
+    );
     for (const name of ['Service', 'Works', 'About', 'Contact']) {
       await expect(page.getByRole('heading', { level: 2, name: new RegExp(name) })).toBeAttached();
     }
@@ -119,13 +121,14 @@ test.describe('JavaScript が無効なとき', () => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     // 表示アニメーションで透明のまま残っている要素がないこと
-    const hidden = await page.evaluate(() =>
-      [...document.querySelectorAll('h2, h3, p, img')].filter((el) => {
-        for (let node: Element | null = el; node; node = node.parentElement) {
-          if (getComputedStyle(node).opacity === '0') return true;
-        }
-        return false;
-      }).length,
+    const hidden = await page.evaluate(
+      () =>
+        [...document.querySelectorAll('h2, h3, p, img')].filter((el) => {
+          for (let node: Element | null = el; node; node = node.parentElement) {
+            if (getComputedStyle(node).opacity === '0') return true;
+          }
+          return false;
+        }).length,
     );
     expect(hidden).toBe(0);
   });
@@ -134,7 +137,10 @@ test.describe('JavaScript が無効なとき', () => {
 test.describe('SEO', () => {
   test('canonical・OGP・構造化データ', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://asai.work/');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://asai.work/',
+    );
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       'content',
       'https://asai.work/og-image.jpg',

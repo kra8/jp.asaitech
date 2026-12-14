@@ -12,72 +12,70 @@ const layoutOf = (index: number, hasScreenshot: boolean) =>
   <div class="container-page">
     <SectionTitle class="works-title reveal" id="works-heading" en="Works" ja="制作実績" />
 
-    {
-      works.map((work, index) => {
-        const layout = layoutOf(index, Boolean(work.screenshot));
-        const story = (
-          <>
-            <div class="story">
-              <p>
-                <b>課題</b>
-                {work.problem}
-              </p>
-              <p>
-                <b>つくったもの</b>
-                {work.solution}
-              </p>
-            </div>
-            <dl>
-              <dt>担当</dt>
-              <dd>{work.role}</dd>
-              <dt>技術</dt>
-              <dd>{work.tech}</dd>
-            </dl>
-          </>
-        );
-        const title = (
-          <>
-            <p class="kind">{work.kind}</p>
-            <h3>
-              {work.title.map((phrase) => (
-                <span class="inline-block">{phrase}</span>
-              ))}
-            </h3>
-          </>
-        );
+    {works.map((work, index) => {
+      const layout = layoutOf(index, Boolean(work.screenshot));
+      const story = (
+        <>
+          <div class="story">
+            <p>
+              <b>課題</b>
+              {work.problem}
+            </p>
+            <p>
+              <b>つくったもの</b>
+              {work.solution}
+            </p>
+          </div>
+          <dl>
+            <dt>担当</dt>
+            <dd>{work.role}</dd>
+            <dt>技術</dt>
+            <dd>{work.tech}</dd>
+          </dl>
+        </>
+      );
+      const title = (
+        <>
+          <p class="kind">{work.kind}</p>
+          <h3>
+            {work.title.map((phrase) => (
+              <span class="inline-block">{phrase}</span>
+            ))}
+          </h3>
+        </>
+      );
 
-        return layout === 'text-only' ? (
-          <article class="case text-only reveal">
-            <div>{title}</div>
-            <div>
-              {story}
-              {work.note && <p class="note">{work.note}</p>}
-            </div>
-          </article>
-        ) : (
-          <article class:list={['case', layout]}>
-            <div class="reveal">
-              {title}
-              {story}
-              {work.link && (
-                <a class="site-link" href={work.link.url} rel="noopener">
-                  {work.link.label} <span aria-hidden="true">↗</span>
-                </a>
-              )}
-            </div>
-            {work.screenshot && (
-              <Photo
-                class="shot reveal"
-                photo={work.screenshot}
-                widths={[640, 960, 1264]}
-                sizes="(max-width: 900px) 100vw, 60vw"
-                bordered
-              />
+      return layout === 'text-only' ? (
+        <article class="case text-only reveal">
+          <div>{title}</div>
+          <div>
+            {story}
+            {work.note && <p class="note">{work.note}</p>}
+          </div>
+        </article>
+      ) : (
+        <article class:list={['case', layout]}>
+          <div class="reveal">
+            {title}
+            {story}
+            {work.link && (
+              <a class="site-link" href={work.link.url} rel="noopener">
+                {work.link.label} <span aria-hidden="true">↗</span>
+              </a>
             )}
-          </article>
-        );
-      })
-    }
+          </div>
+          {work.screenshot && (
+            <Photo
+              class="shot reveal"
+              photo={work.screenshot}
+              widths={[640, 960, 1264]}
+              sizes="(max-width: 900px) 100vw, 60vw"
+              bordered
+            />
+          )}
+        </article>
+      );
+    })}
   </div>
 </section>
 

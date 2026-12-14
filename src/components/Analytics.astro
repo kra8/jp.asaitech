@@ -6,21 +6,19 @@
 const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID?.trim() ?? '';
 ---
 
-{
-  gaId && (
-    <>
-      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
-      <script is:inline data-ga-id={gaId}>
-        window.dataLayer = window.dataLayer || [];
-        window.__asaitechGtag = function () {
-          window.dataLayer.push(arguments);
-        };
-        window.__asaitechGtag('js', new Date());
-        window.__asaitechGtag('config', document.currentScript.dataset.gaId);
-      </script>
-    </>
-  )
-}
+{gaId && (
+  <>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+    <script is:inline data-ga-id={gaId}>
+      window.dataLayer = window.dataLayer || [];
+      window.__asaitechGtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.__asaitechGtag('js', new Date());
+      window.__asaitechGtag('config', document.currentScript.dataset.gaId);
+    </script>
+  </>
+)}
 
 <script>
   import { analyticsEvents } from '../lib/analytics-events';
