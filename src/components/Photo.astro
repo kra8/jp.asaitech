@@ -15,13 +15,7 @@ interface Props {
   class?: string;
 }
 
-const {
-  photo,
-  widths,
-  sizes,
-  bordered = false,
-  class: className,
-} = Astro.props;
+const { photo, widths, sizes, bordered = false, class: className } = Astro.props;
 ---
 
 <figure class:list={['photo', className]}>
