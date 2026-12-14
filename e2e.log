@@ -1,0 +1,27 @@
+
+Running 20 tests using 2 workers
+
+  ✓   2 [desktop] › e2e/site.spec.ts:6:3 › トップページ › 主要な見出しとセクションが表示され、コンソールエラーがない (349ms)
+  ✓   1 [mobile] › e2e/site.spec.ts:6:3 › トップページ › 主要な見出しとセクションが表示され、コンソールエラーがない (355ms)
+  -   4 [mobile] › e2e/site.spec.ts:24:3 › トップページ › ナビゲーションから各セクションへ移動できる
+  ✓   5 [mobile] › e2e/site.spec.ts:41:3 › トップページ › スクロールするとヘッダーの背景が白くなる (289ms)
+  ✓   3 [desktop] › e2e/site.spec.ts:24:3 › トップページ › ナビゲーションから各セクションへ移動できる (491ms)
+  ✓   6 [mobile] › e2e/site.spec.ts:49:3 › トップページ › スマホのメニューを開閉し、リンクで移動できる (357ms)
+  ✓   7 [desktop] › e2e/site.spec.ts:41:3 › トップページ › スクロールするとヘッダーの背景が白くなる (289ms)
+  -   9 [desktop] › e2e/site.spec.ts:49:3 › トップページ › スマホのメニューを開閉し、リンクで移動できる
+  ✓   8 [mobile] › e2e/site.spec.ts:71:3 › トップページ › メールと外部サイトへのリンクが正しい (217ms)
+  -  11 [mobile] › e2e/site.spec.ts:93:3 › トップページ › 横スクロールが発生しない
+  ✓  10 [desktop] › e2e/site.spec.ts:71:3 › トップページ › メールと外部サイトへのリンクが正しい (242ms)
+  ✓  13 [desktop] › e2e/site.spec.ts:93:3 › トップページ › 横スクロールが発生しない (504ms)
+  ✓  12 [mobile] › e2e/site.spec.ts:105:3 › トップページ › ヒーロー写真は画面幅に合った 1 枚だけを読み込む (672ms)
+  ✓  15 [mobile] › e2e/site.spec.ts:120:3 › JavaScript が無効なとき › 主要なコンテンツが表示される (183ms)
+  ✓  16 [mobile] › e2e/site.spec.ts:138:3 › SEO › canonical・OGP・構造化データ (218ms)
+  ✓  17 [mobile] › e2e/site.spec.ts:156:3 › SEO › robots.txt と sitemap.xml (18ms)
+  ✓  14 [desktop] › e2e/site.spec.ts:105:3 › トップページ › ヒーロー写真は画面幅に合った 1 枚だけを読み込む (634ms)
+  ✓  18 [desktop] › e2e/site.spec.ts:120:3 › JavaScript が無効なとき › 主要なコンテンツが表示される (157ms)
+  ✓  19 [desktop] › e2e/site.spec.ts:138:3 › SEO › canonical・OGP・構造化データ (140ms)
+  ✓  20 [desktop] › e2e/site.spec.ts:156:3 › SEO › robots.txt と sitemap.xml (20ms)
+::notice title=🎭 Playwright Run Summary::  3 skipped%0A  17 passed (4.2s)
+
+  3 skipped
+  17 passed (4.2s)

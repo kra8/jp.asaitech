@@ -1,0 +1,12 @@
+.../mxnb46vz-3gi                         | Progress: resolved 0, reused 1, downloaded 0, added 0
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: /home/runner/.local/share/pnpm/store/v11
+  Virtual store is at:             ../../../.cache/pnpm/dlx/8ae53e98eb66ce7070538d6905193efc/mxnb46vz-3gi/node_modules/.pnpm
+.../mxnb46vz-3gi                         | Progress: resolved 68, reused 21, downloaded 47, added 68, done
+Packages: +68 (69% downloaded)
+↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓+++++++++++++++++++++
+
+dependencies:
++ lighthouse 13.8.0
+
+Done in 7.9s using pnpm v12.29.0

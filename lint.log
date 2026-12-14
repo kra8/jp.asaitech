@@ -1,0 +1,8 @@
+[32m[1m[lint][0m [1m$ eslint .[0m
+
+/home/runner/work/jp.asaitech/jp.asaitech/src/components/Analytics.astro
+  15:31  error  Use the rest parameters instead of 'arguments'  prefer-rest-params
+
+✖ 1 problem (1 error, 0 warnings)
+
+[32m[1m[lint][0m [31mERROR[0m task failed

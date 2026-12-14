@@ -1,0 +1,93 @@
+[34m[build][0m [1m$ astro build[0m
+[2m13:25:38[22m [34m[types][39m Generated [2m39ms[22m
+[2m13:25:38[22m [34m[build][39m output: [34m"static"[39m
+[2m13:25:38[22m [34m[build][39m mode: [34m"static"[39m
+[2m13:25:38[22m [34m[build][39m directory: [34m/home/runner/work/jp.asaitech/jp.asaitech/dist/[39m
+[2m13:25:38[22m [34m[build][39m Collecting build info...
+[2m13:25:38[22m [34m[build][39m [32m✓ Completed in 58ms.[39m
+[2m13:25:38[22m [34m[build][39m Building static entrypoints...
+[2m13:25:39[22m [34m[assets][39m Copying fonts (2 files)...
+[2m13:25:39[22m [34m[vite][39m [32m✓ built in 1.32s[39m
+[2m13:25:39[22m [34m[vite][39m [32m✓ built in 86ms[39m
+[2m13:25:39[22m [34m[build][39m Rearranging server assets...
+
+[42m[30m generating static routes [39m[49m
+[2m13:25:39[22m   [34m├─[39m [2m/robots.txt[22m [2m(+4ms)[22m 
+[2m13:25:39[22m   [34m├─[39m [2m/sitemap.xml[22m [2m(+1ms)[22m 
+[2m13:25:39[22m   [34m├─[39m [2m/index.html[22m [2m(+12ms)[22m 
+[2m13:25:39[22m [32m✓ Completed in 24ms.
+[39m
+[42m[30m generating optimized images [39m[49m
+[2m13:25:39[22m [34m[vite][39m [32m✓ built in 27ms[39m
+[2m13:25:40[22m   [32m▶[39m /_astro/band-pc.BcUvUnS3_2loNYL.avif [2m(before: 132kB, after: 15kB)[22m [2m(+1.05s)[22m [2m(1/67)[22m
+[2m13:25:41[22m   [32m▶[39m /_astro/band-sp.DvSZtJiU_ZmgoHB.avif [2m(before: 361kB, after: 37kB)[22m [2m(+1.62s)[22m [2m(2/67)[22m
+[2m13:25:43[22m   [32m▶[39m /_astro/hero-pc.DgIxtgMX_2bvWjy.avif [2m(before: 454kB, after: 54kB)[22m [2m(+3.51s)[22m [2m(3/67)[22m
+[2m13:25:43[22m   [32m▶[39m /_astro/band-pc.BcUvUnS3_ZL8fvy.avif [2m(before: 132kB, after: 31kB)[22m [2m(+2.64s)[22m [2m(4/67)[22m
+[2m13:25:45[22m   [32m▶[39m /_astro/hero-sp.BzqChyFf_1cfc6g.avif [2m(before: 730kB, after: 163kB)[22m [2m(+5.15s)[22m [2m(5/67)[22m
+[2m13:25:45[22m   [32m▶[39m /_astro/band-sp.DvSZtJiU_Z1hOI.avif [2m(before: 361kB, after: 72kB)[22m [2m(+3.65s)[22m [2m(6/67)[22m
+[2m13:25:47[22m   [32m▶[39m /_astro/band-pc.BcUvUnS3_272VEj.avif [2m(before: 132kB, after: 60kB)[22m [2m(+4.17s)[22m [2m(7/67)[22m
+[2m13:25:47[22m   [32m▶[39m /_astro/band-pc.BcUvUnS3_Z2qg5qR.webp [2m(before: 132kB, after: 17kB)[22m [2m(+55ms)[22m [2m(8/67)[22m
+[2m13:25:47[22m   [32m▶[39m /_astro/band-pc.BcUvUnS3_Z1w9ejh.webp [2m(before: 132kB, after: 34kB)[22m [2m(+89ms)[22m [2m(9/67)[22m
+[2m13:25:48[22m   [32m▶[39m /_astro/band-pc.BcUvUnS3_1m1WQA.webp [2m(before: 132kB, after: 65kB)[22m [2m(+139ms)[22m [2m(10/67)[22m
+[2m13:25:48[22m   [32m▶[39m /_astro/works-mirucoma.D0yUPgsB_1vPI5y.avif [2m(before: 65kB, after: 15kB)[22m [2m(+513ms)[22m [2m(11/67)[22m
+[2m13:25:49[22m   [32m▶[39m /_astro/hero-pc.DgIxtgMX_Z1Y83sv.avif [2m(before: 454kB, after: 103kB)[22m [2m(+5.66s)[22m [2m(12/67)[22m
+[2m13:25:49[22m   [32m▶[39m /_astro/works-mirucoma.D0yUPgsB_1Wb3cH.avif [2m(before: 65kB, after: 26kB)[22m [2m(+905ms)[22m [2m(13/67)[22m
+[2m13:25:50[22m   [32m▶[39m /_astro/works-mirucoma.D0yUPgsB_1OYmzK.avif [2m(before: 65kB, after: 43kB)[22m [2m(+1.28s)[22m [2m(14/67)[22m
+[2m13:25:50[22m   [32m▶[39m /_astro/works-mirucoma.D0yUPgsB_Z1h8T9O.webp [2m(before: 65kB, after: 11kB)[22m [2m(+37ms)[22m [2m(15/67)[22m
+[2m13:25:50[22m   [32m▶[39m /_astro/works-mirucoma.D0yUPgsB_ZPNz2F.webp [2m(before: 65kB, after: 19kB)[22m [2m(+53ms)[22m [2m(16/67)[22m
+[2m13:25:50[22m   [32m▶[39m /_astro/works-mirucoma.D0yUPgsB_1nynFW.webp [2m(before: 65kB, after: 30kB)[22m [2m(+69ms)[22m [2m(17/67)[22m
+[2m13:25:50[22m   [32m▶[39m /_astro/works-mirucoma.D0yUPgsB_1JWcAF.jpg [2m(before: 65kB, after: 18kB)[22m [2m(+18ms)[22m [2m(18/67)[22m
+[2m13:25:50[22m   [32m▶[39m /_astro/works-mirucoma.D0yUPgsB_2bhwHO.jpg [2m(before: 65kB, after: 34kB)[22m [2m(+18ms)[22m [2m(19/67)[22m
+[2m13:25:50[22m   [32m▶[39m /_astro/works-mirucoma.D0yUPgsB_Z1a6Uey.jpg [2m(before: 65kB, after: 60kB)[22m [2m(+16ms)[22m [2m(20/67)[22m
+[2m13:25:51[22m   [32m▶[39m /_astro/hero-sp.BzqChyFf_SseMa.avif [2m(before: 730kB, after: 241kB)[22m [2m(+6.16s)[22m [2m(21/67)[22m
+[2m13:25:51[22m   [32m▶[39m /_astro/band-sp.DvSZtJiU_ZtFeir.avif [2m(before: 361kB, after: 172kB)[22m [2m(+6.13s)[22m [2m(22/67)[22m
+[2m13:25:51[22m   [32m▶[39m /_astro/band-sp.DvSZtJiU_Z17hnvk.webp [2m(before: 361kB, after: 47kB)[22m [2m(+89ms)[22m [2m(23/67)[22m
+[2m13:25:51[22m   [32m▶[39m /_astro/band-sp.DvSZtJiU_ZnMAxd.webp [2m(before: 361kB, after: 92kB)[22m [2m(+150ms)[22m [2m(24/67)[22m
+[2m13:25:51[22m   [32m▶[39m /_astro/band-sp.DvSZtJiU_Z2ojrKO.webp [2m(before: 361kB, after: 213kB)[22m [2m(+313ms)[22m [2m(25/67)[22m
+[2m13:25:51[22m   [32m▶[39m /_astro/works-topcrete.CJmiNdTT_1YOLG6.avif [2m(before: 122kB, after: 28kB)[22m [2m(+1.01s)[22m [2m(26/67)[22m
+[2m13:25:53[22m   [32m▶[39m /_astro/about-koki.BTnEc2Z0_Z1yGaTx.avif [2m(before: 112kB, after: 36kB)[22m [2m(+1.54s)[22m [2m(27/67)[22m
+[2m13:25:53[22m   [32m▶[39m /_astro/works-topcrete.CJmiNdTT_2qa6Nf.avif [2m(before: 122kB, after: 51kB)[22m [2m(+1.79s)[22m [2m(28/67)[22m
+[2m13:25:55[22m   [32m▶[39m /_astro/about-koki.BTnEc2Z0_ZeLFtr.avif [2m(before: 112kB, after: 61kB)[22m [2m(+2.21s)[22m [2m(29/67)[22m
+[2m13:25:55[22m   [32m▶[39m /_astro/about-koki.BTnEc2Z0_Z2cJHpy.webp [2m(before: 112kB, after: 29kB)[22m [2m(+46ms)[22m [2m(30/67)[22m
+[2m13:25:55[22m   [32m▶[39m /_astro/about-koki.BTnEc2Z0_ZRPcYs.webp [2m(before: 112kB, after: 44kB)[22m [2m(+60ms)[22m [2m(31/67)[22m
+[2m13:25:55[22m   [32m▶[39m /_astro/about-koki.BTnEc2Z0_1IImsD.jpg [2m(before: 112kB, after: 39kB)[22m [2m(+15ms)[22m [2m(32/67)[22m
+[2m13:25:55[22m   [32m▶[39m /_astro/about-koki.BTnEc2Z0_Z21ygUc.jpg [2m(before: 112kB, after: 65kB)[22m [2m(+13ms)[22m [2m(33/67)[22m
+[2m13:25:56[22m   [32m▶[39m /_astro/works-topcrete.CJmiNdTT_1iTKGI.avif [2m(before: 122kB, after: 81kB)[22m [2m(+2.36s)[22m [2m(34/67)[22m
+[2m13:25:56[22m   [32m▶[39m /_astro/works-topcrete.CJmiNdTT_ZN9Pyh.webp [2m(before: 122kB, after: 19kB)[22m [2m(+45ms)[22m [2m(35/67)[22m
+[2m13:25:56[22m   [32m▶[39m /_astro/works-topcrete.CJmiNdTT_ZmOvr8.webp [2m(before: 122kB, after: 32kB)[22m [2m(+68ms)[22m [2m(36/67)[22m
+[2m13:25:56[22m   [32m▶[39m /_astro/works-topcrete.CJmiNdTT_QtLMU.webp [2m(before: 122kB, after: 49kB)[22m [2m(+112ms)[22m [2m(37/67)[22m
+[2m13:25:56[22m   [32m▶[39m /_astro/works-topcrete.CJmiNdTT_2dVgcd.jpg [2m(before: 122kB, after: 31kB)[22m [2m(+17ms)[22m [2m(38/67)[22m
+[2m13:25:56[22m   [32m▶[39m /_astro/works-topcrete.CJmiNdTT_Z2pUxuz.jpg [2m(before: 122kB, after: 59kB)[22m [2m(+20ms)[22m [2m(39/67)[22m
+[2m13:25:56[22m   [32m▶[39m /_astro/about-tsurara.BEdhtKJS_Z1p866I.avif [2m(before: 183kB, after: 22kB)[22m [2m(+664ms)[22m [2m(40/67)[22m
+[2m13:25:56[22m   [32m▶[39m /_astro/works-topcrete.CJmiNdTT_Z1Gbw7A.jpg [2m(before: 122kB, after: 108kB)[22m [2m(+24ms)[22m [2m(41/67)[22m
+[2m13:25:56[22m   [32m▶[39m /_astro/about-mizore.B2TT9fB2_ZXOs1K.avif [2m(before: 106kB, after: 6kB)[22m [2m(+252ms)[22m [2m(42/67)[22m
+[2m13:25:57[22m   [32m▶[39m /_astro/about-mizore.B2TT9fB2_ZJjOix.avif [2m(before: 106kB, after: 10kB)[22m [2m(+480ms)[22m [2m(43/67)[22m
+[2m13:25:57[22m   [32m▶[39m /_astro/hero-pc.DgIxtgMX_Z1QsR5u.avif [2m(before: 454kB, after: 182kB)[22m [2m(+8.34s)[22m [2m(44/67)[22m
+[2m13:25:57[22m   [32m▶[39m /_astro/hero-pc.DgIxtgMX_ZQaQa4.webp [2m(before: 454kB, after: 61kB)[22m [2m(+148ms)[22m [2m(45/67)[22m
+[2m13:25:57[22m   [32m▶[39m /_astro/about-tsurara.BEdhtKJS_2bAwGY.avif [2m(before: 183kB, after: 43kB)[22m [2m(+1.23s)[22m [2m(46/67)[22m
+[2m13:25:57[22m   [32m▶[39m /_astro/hero-pc.DgIxtgMX_1bpQS3.webp [2m(before: 454kB, after: 114kB)[22m [2m(+302ms)[22m [2m(47/67)[22m
+[2m13:25:58[22m   [32m▶[39m /_astro/about-mizore.B2TT9fB2_srqgG.avif [2m(before: 106kB, after: 22kB)[22m [2m(+1.03s)[22m [2m(48/67)[22m
+[2m13:25:58[22m   [32m▶[39m /_astro/about-mizore.B2TT9fB2_Z1gqza6.webp [2m(before: 106kB, after: 4kB)[22m [2m(+21ms)[22m [2m(49/67)[22m
+[2m13:25:58[22m   [32m▶[39m /_astro/about-mizore.B2TT9fB2_Z11UVqS.webp [2m(before: 106kB, after: 7kB)[22m [2m(+29ms)[22m [2m(50/67)[22m
+[2m13:25:58[22m   [32m▶[39m /_astro/about-mizore.B2TT9fB2_aPj8l.webp [2m(before: 106kB, after: 16kB)[22m [2m(+56ms)[22m [2m(51/67)[22m
+[2m13:25:58[22m   [32m▶[39m /_astro/about-mizore.B2TT9fB2_Z1mmVe9.jpg [2m(before: 106kB, after: 7kB)[22m [2m(+13ms)[22m [2m(52/67)[22m
+[2m13:25:58[22m   [32m▶[39m /_astro/about-mizore.B2TT9fB2_Z17RiuV.jpg [2m(before: 106kB, after: 13kB)[22m [2m(+16ms)[22m [2m(53/67)[22m
+[2m13:25:58[22m   [32m▶[39m /_astro/about-mizore.B2TT9fB2_4SW4i.jpg [2m(before: 106kB, after: 30kB)[22m [2m(+19ms)[22m [2m(54/67)[22m
+[2m13:25:58[22m   [32m▶[39m /_astro/hero-pc.DgIxtgMX_1j53g4.webp [2m(before: 454kB, after: 185kB)[22m [2m(+473ms)[22m [2m(55/67)[22m
+[2m13:25:58[22m   [32m▶[39m /_astro/about-mizore.B2TT9fB2_1iV7KB.jpg [2m(before: 106kB, after: 87kB)[22m [2m(+15ms)[22m [2m(56/67)[22m
+[2m13:25:59[22m   [32m▶[39m /_astro/about-tsurara.BEdhtKJS_1aPnsi.avif [2m(before: 183kB, after: 105kB)[22m [2m(+2.34s)[22m [2m(57/67)[22m
+[2m13:26:00[22m   [32m▶[39m /_astro/about-tsurara.BEdhtKJS_ZbAqHw.webp [2m(before: 183kB, after: 17kB)[22m [2m(+22ms)[22m [2m(58/67)[22m
+[2m13:26:00[22m   [32m▶[39m /_astro/about-tsurara.BEdhtKJS_Z1F3VHK.webp [2m(before: 183kB, after: 34kB)[22m [2m(+38ms)[22m [2m(59/67)[22m
+[2m13:26:00[22m   [32m▶[39m /_astro/about-tsurara.BEdhtKJS_Z1C9eM5.webp [2m(before: 183kB, after: 82kB)[22m [2m(+80ms)[22m [2m(60/67)[22m
+[2m13:26:00[22m   [32m▶[39m /_astro/about-tsurara.BEdhtKJS_1Rru2S.jpg [2m(before: 183kB, after: 21kB)[22m [2m(+13ms)[22m [2m(61/67)[22m
+[2m13:26:00[22m   [32m▶[39m /_astro/about-tsurara.BEdhtKJS_nXY2E.jpg [2m(before: 183kB, after: 43kB)[22m [2m(+14ms)[22m [2m(62/67)[22m
+[2m13:26:00[22m   [32m▶[39m /_astro/about-tsurara.BEdhtKJS_1oVQXp.jpg [2m(before: 183kB, after: 110kB)[22m [2m(+15ms)[22m [2m(63/67)[22m
+[2m13:26:01[22m   [32m▶[39m /_astro/hero-sp.BzqChyFf_b966S.avif [2m(before: 730kB, after: 414kB)[22m [2m(+9.90s)[22m [2m(64/67)[22m
+[2m13:26:01[22m   [32m▶[39m /_astro/hero-sp.BzqChyFf_NsSnL.webp [2m(before: 730kB, after: 224kB)[22m [2m(+144ms)[22m [2m(65/67)[22m
+[2m13:26:01[22m   [32m▶[39m /_astro/hero-sp.BzqChyFf_uFV4F.webp [2m(before: 730kB, after: 335kB)[22m [2m(+179ms)[22m [2m(66/67)[22m
+[2m13:26:01[22m   [32m▶[39m /_astro/hero-sp.BzqChyFf_Z1Iu7lu.webp [2m(before: 730kB, after: 526kB)[22m [2m(+301ms)[22m [2m(67/67)[22m
+[2m13:26:01[22m [32m✓ Completed in 21.84s.
+[39m
+[2m13:26:01[22m [34m[build][39m [32m✓ Completed in 23.30s.[39m
+[2m13:26:01[22m [34m[build][39m 1 page(s) built in [1m23.36s[22m
+[2m13:26:01[22m [34m[build][39m [1mComplete![22m

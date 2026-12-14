@@ -1,0 +1,8 @@
+[34m[typecheck][0m [1m$ astro check[0m
+[2m13:25:35[22m [34m[types][39m Generated [2m74ms[22m
+[2m13:25:35[22m [34m[check][39m Getting diagnostics for Astro files in /home/runner/work/jp.asaitech/jp.asaitech...
+Result (29 files): 
+- 0 errors
+- 0 warnings
+- 0 hints
+
