@@ -1,72 +1,158 @@
 ---
-import Icon from './Icon.astro';
-import SurfaceCard from './SurfaceCard.astro';
-import Section from './Section.astro';
-import { analyticsEvents } from '../lib/analytics-events';
 import { contact } from '../content/site';
+import { analyticsEvents } from '../lib/analytics-events';
+import SectionTitle from './SectionTitle.astro';
 
-const cardTitleClass =
-  'm-0 flex flex-wrap items-center gap-x-2 gap-y-1 text-lg font-semibold leading-snug tracking-tight text-slate-900';
-const cardTitleIconClass = 'text-sky-800/85 shrink-0';
+const mailto = `mailto:${contact.email}`;
+const composeHref = `${mailto}?${new URLSearchParams({
+  subject: contact.mailSubject,
+  body: contact.mailBody,
+})
+  .toString()
+  .replaceAll('+', '%20')}`;
+const [leadText, ...leadPhrases] = contact.lead;
 ---
 
-<Section id="contact" title={contact.title} lead={contact.lead} tone="muted">
-  <div class="grid gap-7 md:grid-cols-2 lg:grid-cols-3 lg:items-stretch lg:gap-8" data-stagger-children>
-    <SurfaceCard class="md:p-8">
-      <h3 class={cardTitleClass}>
-        <Icon name="mail" size={19} class={cardTitleIconClass} />
-        <span>{contact.email.label}</span>
-      </h3>
-      <p class="m-0 mt-4">
-        <a
-          href={`mailto:${contact.email.address}`}
-          data-analytics-click={analyticsEvents.mailtoClick}
-          class="break-all text-base font-medium leading-readable text-sky-900 underline decoration-sky-300 underline-offset-[5px] transition-colors hover:decoration-sky-600 focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800"
-        >
-          {contact.email.address}
-        </a>
+<section class="contact" id="contact" aria-labelledby="contact-heading">
+  <div class="container-page grid">
+    <div class="reveal">
+      <SectionTitle id="contact-heading" en="Contact" ja="お問い合わせ" />
+      <p class="lead">
+        {leadText}
+        {leadPhrases.map((phrase) => (
+          <span class="inline-block">{phrase}</span>
+        ))}
       </p>
-      <p class="m-0 mt-4 text-sm leading-readable text-slate-500">
-        件名にご依頼概要を書いていただけるとスムーズです。
-      </p>
-    </SurfaceCard>
-
-    <SurfaceCard class="md:p-8">
-      <h3 class={cardTitleClass}>
-        <Icon name="github" size={19} class={cardTitleIconClass} />
-        <span>{contact.github.label}</span>
-      </h3>
-      <p class="m-0 mt-4">
-        <a
-          href={contact.github.url}
-          class="inline-flex items-center gap-1 text-base font-medium leading-readable text-sky-900 underline decoration-sky-300 underline-offset-[5px] transition-[color,decoration-color] hover:decoration-sky-600 focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          @{contact.github.username}
-          <span class="sr-only">（新しいタブで開きます）</span>
-        </a>
-      </p>
-      <p class="m-0 mt-4 text-sm leading-readable text-slate-500">{contact.github.note}</p>
-    </SurfaceCard>
-
-    <SurfaceCard class="md:p-8">
-      <h3 class={cardTitleClass}>
-        <Icon name="book-open" size={19} class={cardTitleIconClass} />
-        <span>{contact.blog.label}</span>
-      </h3>
-      <p class="m-0 mt-4">
-        <a
-          href={contact.blog.url}
-          class="break-all text-base font-medium leading-readable text-sky-900 underline decoration-sky-300 underline-offset-[5px] transition-colors hover:decoration-sky-600 focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          zenn.dev/kra8
-          <span class="sr-only">（新しいタブで開きます）</span>
-        </a>
-      </p>
-      <p class="m-0 mt-4 text-sm leading-readable text-slate-500">{contact.blog.note}</p>
-    </SurfaceCard>
+      <ul class="assurances">
+        {contact.assurances.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </div>
+    <div class="reveal">
+      <a class="mail" href={mailto} data-analytics-click={analyticsEvents.mailtoClick}>
+        {contact.email}
+      </a>
+      <p class="note">{contact.note}</p>
+      <a class="compose" href={composeHref} data-analytics-click={analyticsEvents.mailtoClick}>
+        {contact.composeLabel}
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
   </div>
-</Section>
+</section>
+
+<style>
+  @reference "../styles/global.css";
+
+  .contact {
+    padding: 140px 0 150px;
+    background: var(--color-blue);
+    color: #fff;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: end;
+    column-gap: 80px;
+  }
+
+  .lead {
+    margin: 40px 0 0;
+    font-size: 17px;
+    letter-spacing: 0.04em;
+  }
+
+  .assurances {
+    display: grid;
+    gap: 8px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    letter-spacing: 0.03em;
+    color: rgb(255 255 255 / 0.92);
+  }
+
+  .assurances li {
+    position: relative;
+    padding-left: 18px;
+  }
+
+  .assurances li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.95em;
+    width: 8px;
+    height: 1px;
+    background: rgb(255 255 255 / 0.8);
+  }
+
+  .mail {
+    display: block;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgb(255 255 255 / 0.5);
+    font: 300 clamp(34px, 3.6vw, 52px) / 1.2 var(--font-lat);
+    letter-spacing: -0.01em;
+    color: #fff;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .note {
+    margin: 20px 0 0;
+    font-size: 14px;
+    color: rgb(255 255 255 / 0.85);
+  }
+
+  .compose {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    height: 56px;
+    margin-top: 32px;
+    padding: 0 30px;
+    background: #fff;
+    color: var(--color-blue);
+    font: 700 15px/1 var(--font-jp);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+
+  .contact :focus-visible {
+    outline-color: #fff;
+  }
+
+  @media (width < theme(--breakpoint-pc)) {
+    .contact {
+      padding: 96px 0 104px;
+    }
+
+    .grid {
+      grid-template-columns: 1fr;
+      row-gap: 44px;
+    }
+
+    .lead {
+      margin-top: 24px;
+      font-size: 15px;
+    }
+
+    .assurances {
+      gap: 6px;
+      margin-top: 24px;
+      font-size: 13.5px;
+    }
+
+    .mail {
+      font-size: 32px;
+    }
+
+    .compose {
+      display: flex;
+      justify-content: center;
+    }
+  }
+</style>

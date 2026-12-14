@@ -1,30 +1,48 @@
 // @ts-check
-import sitemap from '@astrojs/sitemap';
-import { defineConfig } from 'astro/config';
+import { globSync, readFileSync } from 'node:fs';
 
 import tailwindcss from '@tailwindcss/vite';
+import { defineConfig, fontProviders } from 'astro/config';
 
-/** CI の SITE_URL 未設定時に使うホスト（パスは含めない）。プロジェクトページでは BASE_PATH と結合される。site.ts の公開トップ URL と整合させること。 */
-const DEFAULT_SITE = 'https://kra8.github.io';
+/**
+ * 日本語フォントは、サイトで使う文字だけを含むサブセットを取得する。
+ * src/ の文言から文字を集めるので、文言を変えても自動で追従する（約 120 個に分かれたファイルを読み込まずに済む）。
+ */
+const glyphs = [
+  ...new Set(
+    globSync('src/**/*.{astro,ts}', { cwd: import.meta.dirname })
+      .map((file) => readFileSync(new URL(file, import.meta.url), 'utf8'))
+      .join('')
+      .concat(String.fromCharCode(...Array.from({ length: 95 }, (_, i) => i + 32))),
+  ),
+].filter((char) => char.trim() !== '' || char === ' ');
 
-// GitHub Pages: CI で SITE_URL（オリジン）/ BASE_PATH を渡す
-const site = process.env.SITE_URL ?? DEFAULT_SITE;
-const base = process.env.BASE_PATH ?? '/';
-
-// https://astro.build/config
+/**
+ * 公開 URL は独自ドメイン（https://asai.work/）。リポジトリ名には依存しない。
+ * 別の場所で確認したいときだけ SITE_URL / BASE_PATH で上書きする。
+ */
 export default defineConfig({
-  site,
-  base,
-  integrations: [
-    sitemap({
-      // GSC が余計な xmlns 付き urlset を弾く事例があるため最小構成にする
-      namespaces: {
-        news: false,
-        xhtml: false,
-        image: false,
-        video: false,
-      },
-    }),
+  site: process.env.SITE_URL ?? 'https://asai.work',
+  base: process.env.BASE_PATH ?? '/',
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: 'Noto Sans JP',
+      cssVariable: '--font-noto-sans-jp',
+      weights: [400, 500, 700],
+      styles: ['normal'],
+      fallbacks: ['Hiragino Sans', 'Noto Sans CJK JP', 'sans-serif'],
+      options: { experimental: { glyphs } },
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Inter',
+      cssVariable: '--font-inter',
+      weights: [300, 400, 500],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['Helvetica Neue', 'Arial', 'sans-serif'],
+    },
   ],
   vite: {
     plugins: [tailwindcss()],

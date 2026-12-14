@@ -1,34 +1,30 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import MotionEnhancements from '../components/MotionEnhancements.astro';
-import SiteHeader from '../components/SiteHeader.astro';
-import Hero from '../components/Hero.astro';
 import AboutSection from '../components/AboutSection.astro';
-import LocalAreaSection from '../components/LocalAreaSection.astro';
-import ServicesSection from '../components/ServicesSection.astro';
-import StrengthsSection from '../components/StrengthsSection.astro';
-import TechStackSection from '../components/TechStackSection.astro';
-import WorksSection from '../components/WorksSection.astro';
-import FlowSection from '../components/FlowSection.astro';
-import FAQSection from '../components/FAQSection.astro';
 import ContactSection from '../components/ContactSection.astro';
+import Hero from '../components/Hero.astro';
+import MobileContactBar from '../components/MobileContactBar.astro';
+import PhotoBand from '../components/PhotoBand.astro';
+import ServiceSection from '../components/ServiceSection.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import WorksSection from '../components/WorksSection.astro';
+import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout>
   <SiteHeader />
-  <main id="main-content" tabindex="-1">
+  <main>
     <Hero />
-    <AboutSection />
-    <LocalAreaSection />
-    <ServicesSection />
-    <StrengthsSection />
-    <TechStackSection />
+    <ServiceSection />
     <WorksSection />
-    <FlowSection />
-    <FAQSection />
+    <PhotoBand />
+    <AboutSection />
     <ContactSection />
   </main>
   <SiteFooter />
-  <MotionEnhancements />
+  <MobileContactBar />
 </Layout>
+
+<script>
+  import '../scripts/motion';
+</script>

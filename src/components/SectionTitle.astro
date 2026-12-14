@@ -1,0 +1,52 @@
+---
+interface Props {
+  id: string;
+  en: string;
+  ja: string;
+  class?: string;
+}
+
+const { id, en, ja, class: className } = Astro.props;
+---
+
+<h2 class:list={['title', className]} id={id}>
+  <span class="en" lang="en">
+    {en}
+  </span>
+  <span class="ja">{ja}</span>
+</h2>
+
+<style>
+  @reference "../styles/global.css";
+
+  .title {
+    display: flex;
+    align-items: baseline;
+    gap: 22px;
+    margin: 0;
+  }
+
+  .en {
+    font: 300 88px/1 var(--font-lat);
+    letter-spacing: -0.02em;
+  }
+
+  .ja {
+    font: 500 15px/1 var(--font-jp);
+    letter-spacing: 0.12em;
+  }
+
+  @media (width < theme(--breakpoint-pc)) {
+    .title {
+      gap: 14px;
+    }
+
+    .en {
+      font-size: 52px;
+    }
+
+    .ja {
+      font-size: 13px;
+    }
+  }
+</style>

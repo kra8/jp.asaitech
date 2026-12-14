@@ -1,0 +1,74 @@
+---
+/**
+ * スマホで画面下に出る「お問い合わせ」ボタン。
+ * ヒーローのボタンが見えなくなってから、お問い合わせ欄が見えるまでの間だけ表示する。
+ * ヘッダーのメニューと同じ導線の補助なので、支援技術とキーボード操作の対象からは外す。
+ */
+import { navItems } from '../content/site';
+
+const contactLink = navItems.find((item) => item.href === '#contact')!;
+---
+
+<div class="bar" aria-hidden="true" data-contact-bar>
+  <a href={contactLink.href} tabindex="-1">
+    {contactLink.label}
+  </a>
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-contact-bar]');
+  const heroCta = document.querySelector('[data-hero-cta]');
+  const contact = document.getElementById('contact');
+
+  if (bar && heroCta && contact) {
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      const passedHero = heroCta.getBoundingClientRect().bottom < 0;
+      bar.classList.toggle('is-visible', passedHero && !visible.has(contact));
+    });
+    observer.observe(heroCta);
+    observer.observe(contact);
+  }
+</script>
+
+<style>
+  @reference "../styles/global.css";
+
+  .bar {
+    display: none;
+  }
+
+  @media (width < theme(--breakpoint-pc)) {
+    .bar {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 15;
+      display: block;
+      padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--color-line);
+      background: rgb(255 255 255 / 0.96);
+      transform: translateY(110%);
+      transition: transform 0.35s ease;
+    }
+
+    .bar.is-visible {
+      transform: none;
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      background: var(--color-blue);
+      color: #fff;
+      font: 700 15px/1 var(--font-jp);
+      letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+  }
+</style>

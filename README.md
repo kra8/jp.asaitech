@@ -1,100 +1,91 @@
-# AsaiTech · Marketing LP
+# AsaiTech ホームページ
 
-[Astro](https://astro.build/)
-[Tailwind CSS](https://tailwindcss.com/)
-[Node.js](https://nodejs.org/)
+個人事業 **AsaiTech**（京都府木津川市）のホームページ。<https://asai.work/>
 
-個人事業 **AsaiTech** の公式ランディングページ。静的出力のみ（SSR・DB なし）。文言・構成とも公開前提です。
+Astro で書いた 1 ページの静的サイトを、GitHub Actions でビルドして GitHub Pages に公開しています。
 
----
+## 技術構成
 
-## 概要
+| 用途           | 採用技術                                                                                                  |
+| -------------- | --------------------------------------------------------------------------------------------------------- |
+| サイト         | Astro（静的出力）・TypeScript                                                                             |
+| スタイル       | Tailwind CSS（`@tailwindcss/vite`）＋ コンポーネント単位の scoped style                                   |
+| 画像・フォント | `astro:assets`（AVIF / WebP・レスポンシブ画像）、Astro Fonts（Google Fonts をビルド時に取得して自前配信） |
+| 開発環境       | mise（Node.js・pnpm のバージョンとタスク）、pnpm                                                          |
+| 静的解析       | Prettier、ESLint、`astro check`                                                                           |
+| E2E テスト     | Playwright                                                                                                |
+| CI / 公開      | GitHub Actions、GitHub Pages                                                                              |
 
-シングルページ構成（ヒーロー／概要／サービス／強み／技術スタック／実績／問い合わせ）。アクセシビリティと軽いモーション、`prefers-reduced-motion` への配慮あり。
+正確なバージョンは `mise.toml`（Node.js・pnpm）と `package.json` / `pnpm-lock.yaml`（npm パッケージ）を参照してください。
 
+## 開発
 
-|      |                                      |
-| ---- | ------------------------------------ |
-| 出力   | `output: "static"` → `dist/`         |
-| スタイル | Tailwind CSS v4（`@tailwindcss/vite`） |
-| 公開   | GitHub Pages（Actions でビルド後デプロイ）      |
+### セットアップ
 
+1. [mise](https://mise.jdx.dev/getting-started.html) をインストールし、シェルで有効にする
+2. リポジトリを取得して、ツールと依存パッケージを入れる
 
----
+```sh
+# リポジトリを clone したディレクトリで
+mise trust       # 初回のみ。mise.toml を信頼する
+mise install     # mise.toml に書かれた Node.js と pnpm を入れる
+mise run install # pnpm-lock.yaml どおりに依存パッケージを入れる
+```
 
-## スタック
+### よく使うコマンド
 
-- **Astro 6** — ほぼ静的な `.astro` の組み立て。SEO・メタ・構造化データは `Layout.astro` とコンテンツから生成。
-- **Tailwind v4** — `@import "tailwindcss"` と Vite プラグイン一本化。`@layer utilities` で `.leading-readable` など本文用ユーティリティ。
-- **画像** — `astro:assets` の `<Image />` でレスポンシブ WebP。ビルド時の処理に **sharp** を明示依存として追加（pnpm 配下で Astro が解決できるようにするため）。
-- **CI** — `configure-pages` → `upload-pages-artifact` → `deploy-pages`。`SITE_URL` / `BASE_PATH` はリポジトリ種別（`<owner>.github.io` 含む）に応じてジョブ内で設定。
+| コマンド             | 内容                                                                                     |
+| -------------------- | ---------------------------------------------------------------------------------------- |
+| `mise run dev`       | 開発サーバー（<http://localhost:4321/>）                                                 |
+| `mise run build`     | `dist/` に本番ビルド                                                                     |
+| `mise run preview`   | ビルド結果を配信                                                                         |
+| `mise run format`    | Prettier で整形                                                                          |
+| `mise run lint`      | ESLint                                                                                   |
+| `mise run typecheck` | `astro check`                                                                            |
+| `mise run check`     | 整形の確認・Lint・型チェック・ビルドをまとめて実行（CI と同じ）                          |
+| `mise run test:e2e`  | ビルドして Playwright で E2E テスト（初回は `mise exec -- playwright install chromium`） |
+| `mise tasks`         | タスクの一覧                                                                             |
 
-ローカルでは `BASE_PATH` 未指定時 `base: '/'`。本番は CI がパスを注入。
+タスクは `mise.toml` だけで定義しています（`package.json` に scripts はありません）。
+`node_modules/.bin` は mise が PATH に追加するので、`mise exec -- astro --help` のように各ツールを直接呼べます。
 
----
+依存パッケージを更新するときは `pnpm update --latest` のあとに `mise run check` と `mise run test:e2e` で確認し、`pnpm-lock.yaml` もコミットしてください。
+
+### 環境変数
+
+| 変数                       | 用途                                                                                   |
+| -------------------------- | -------------------------------------------------------------------------------------- |
+| `PUBLIC_GA_MEASUREMENT_ID` | GA4 の測定 ID。未設定ならタグを出力しない。本番は GitHub の Repository variable で設定 |
+| `SITE_URL` / `BASE_PATH`   | 公開 URL の上書き（既定は `https://asai.work` と `/`）。通常は設定不要                 |
+
+ローカルで GA4 を確認するときは `.env.example` を `.env` にコピーして値を入れます。
 
 ## ディレクトリ
 
 ```text
-.
-├── .github/workflows/deploy-github-pages.yml
-├── astro.config.mjs          # site / base ← 環境変数（Pages）
-├── public/                     # favicon, OG 画像など
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/site.ts         # 文言・ナビ・実績の単一ソース
-│   ├── layouts/Layout.astro
-│   ├── pages/index.astro
-│   └── styles/global.css       # Tailwind + keyframes + utilities
-├── package.json
-└── pnpm-lock.yaml
+src/
+├── assets/
+│   ├── images/          # 掲載用に加工済みの写真（ビルド時に AVIF / WebP へ変換）
+│   ├── illustrations/   # サービス欄の SVG イラスト
+│   └── paw.svg          # 肉球のロゴ
+├── components/          # セクション単位の Astro コンポーネント
+├── content/site.ts      # 文言・事業情報・制作実績・写真・外部リンクの正本
+├── layouts/Layout.astro # <head>（メタデータ・OGP・JSON-LD・フォント）
+├── lib/                 # 共有の定数（メディアクエリ・GA4 イベント名）
+├── pages/               # index.astro と robots.txt・sitemap.xml
+├── scripts/motion.ts    # スクロールに応じた表示アニメーション
+└── styles/global.css    # Tailwind の読み込みとデザイントークン
+e2e/                     # Playwright の E2E テスト
+public/                  # favicon・apple-touch-icon・OGP 画像
 ```
 
-編集の起点は **`src/content/site.ts`** が中心です。
-
----
-
-## アクセス解析（GA4）
-
-測定 ID はビルド時に `PUBLIC_GA_MEASUREMENT_ID` で注入（未設定ならスクリプトなし）。
-
-- ローカル: `.env` に `PUBLIC_GA_MEASUREMENT_ID=G-...`（`.env.example` 参照）
-- 本番: GitHub Actions の repository variable `PUBLIC_GA_MEASUREMENT_ID`
-- 手順: [asaitech-ai-company · analytics-setup](https://github.com/asaitech/asaitech-ai-company/blob/main/teams/asaitech-homepage/docs/analytics-setup.md)
-
-## 開発
-
-Node.js **≥ 22.12** · パッケージマネージャは **pnpm**（`package.json` の `packageManager` を参照）
-
-| Command | 説明 |
-| -------- | ------ |
-| `pnpm install` | 依存のインストール |
-| `pnpm dev` | 開発サーバー（既定 `localhost:4321`） |
-| `pnpm build` | `dist/` へ本番ビルド |
-| `pnpm preview` | ビルド結果のプレビュー |
-
-
-GitHub Pages と同じベースパスで確認する例:
-
-```bash
-SITE_URL="https://<owner>.github.io/<repo>" BASE_PATH="/<repo>/" pnpm build && pnpm preview
-```
-
----
+- 文言を変えるときは `src/content/site.ts` を編集します。
+- 色・書体・ブレークポイントなどの共通値は `src/styles/global.css` の `@theme` にあります。コンポーネントの `<style>` からは `var(--color-blue)` のように参照し、レスポンシブは `@media (width < theme(--breakpoint-pc))` で書きます。
+- 写真を差し替えるときは、掲載用に切り抜き・補正した画像を `src/assets/images/` に置きます（位置情報などの EXIF は削除しておく）。
 
 ## デプロイ
 
-`main` への push で GitHub Actions が `pnpm install --frozen-lockfile` → `pnpm build` を実行し、`dist` を公開します。リポジトリの **Settings → Pages** でソースに **GitHub Actions** を選んでおいてください。
-
----
-
-## AI と開発
-
-LLM・エージェント（Cursor 等）を前提にした開発です。コード生成・リファクタ・文案のたたき台まで幅広く利用し、指示・レビュー・最終判断は人間側です。ビルド・表示・アクセシビリティは手で整えています。フォークやコントリビューションでも、エディタ支援を自由に使って構いません。
-
----
-
-## 公開について
-
-コードおよびサイトに載せる事業情報はすべて公開前提です。再利用条件は別途 `LICENSE` で明示しない限り、既定の著作権が適用されます。
+- PR では `.github/workflows/ci.yml` が整形・Lint・型チェック・ビルド・E2E を確認します。
+- `main` に push すると `.github/workflows/deploy-github-pages.yml` がビルドして GitHub Pages に公開します。
+- リポジトリの **Settings → Pages → Build and deployment** のソースは **GitHub Actions** にします。
+- 独自ドメイン `asai.work` は **Settings → Pages → Custom domain** で設定します（Actions で公開する場合、`CNAME` ファイルは不要です）。

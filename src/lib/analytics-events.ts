@@ -7,5 +7,4 @@ export const analyticsEvents = {
   navContactClick: 'nav_contact_click',
 } as const;
 
-export type AnalyticsEventName =
-  (typeof analyticsEvents)[keyof typeof analyticsEvents];
+export type AnalyticsEventName = (typeof analyticsEvents)[keyof typeof analyticsEvents];

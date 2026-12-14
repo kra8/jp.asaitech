@@ -1,0 +1,60 @@
+---
+import { band } from '../content/site';
+import ArtDirectedImage from './ArtDirectedImage.astro';
+---
+
+<figure class="band reveal">
+  <div class="frame reveal-photo">
+    <ArtDirectedImage
+      class="band-photo"
+      pc={band.pc}
+      sp={band.sp}
+      pcWidths={[960, 1440, 1932]}
+      spWidths={[640, 960, 1552]}
+      alt={band.alt}
+      sizes="(max-width: 900px) 100vw, 88vw"
+    />
+  </div>
+  <figcaption>{band.caption}</figcaption>
+</figure>
+
+<style>
+  @reference "../styles/global.css";
+
+  .band {
+    margin-top: 200px;
+    padding-right: 12vw;
+  }
+
+  .frame {
+    aspect-ratio: 21 / 9;
+  }
+
+  .frame :global(.band-photo) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  figcaption {
+    margin-top: 10px;
+    font: 400 12px/1.6 var(--font-jp);
+    color: var(--color-sub);
+    text-align: right;
+  }
+
+  @media (width < theme(--breakpoint-pc)) {
+    .band {
+      margin-top: 96px;
+      padding-right: 0;
+    }
+
+    .frame {
+      aspect-ratio: 4 / 5;
+    }
+
+    figcaption {
+      padding-right: var(--gutter);
+    }
+  }
+</style>

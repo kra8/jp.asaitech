@@ -1,67 +1,48 @@
 ---
+/**
+ * GA4。測定 ID はビルド時の環境変数 PUBLIC_GA_MEASUREMENT_ID から注入し、未設定ならタグを出力しない。
+ * クリック計測は data-analytics-click="イベント名" を付けた要素に自動で付与する。
+ */
 const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID?.trim() ?? '';
-const hasGa = gaId.length > 0;
 ---
 
-{
-  hasGa && (
-    <>
-      <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
-      <script is:inline define:vars={{ gaId }}>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() {
-          dataLayer.push(arguments);
-        }
-        gtag('js', new Date());
-        gtag('config', gaId, { anonymize_ip: true, send_page_view: true });
-        window.__asaitechGtag = gtag;
-      </script>
-    </>
-  )
-}
+{gaId && (
+  <>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+    <script is:inline data-ga-id={gaId}>
+      window.dataLayer = window.dataLayer || [];
+      window.__asaitechGtag = function () {
+        // gtag.js は配列ではなく arguments オブジェクトを受け取る必要がある
+        // eslint-disable-next-line prefer-rest-params
+        window.dataLayer.push(arguments);
+      };
+      window.__asaitechGtag('js', new Date());
+      window.__asaitechGtag('config', document.currentScript.dataset.gaId);
+    </script>
+  </>
+)}
 
 <script>
   import { analyticsEvents } from '../lib/analytics-events';
 
-  function sendEvent(name) {
-    if (typeof window.__asaitechGtag !== 'function') return;
-    window.__asaitechGtag('event', name);
+  const send = (name: string) => window.__asaitechGtag?.('event', name);
+
+  for (const el of document.querySelectorAll<HTMLElement>('[data-analytics-click]')) {
+    const name = el.dataset.analyticsClick;
+    if (name) el.addEventListener('click', () => send(name));
   }
 
-  function bindClickTracking() {
-    document.querySelectorAll('[data-analytics-click]').forEach((el) => {
-      if (el.dataset.analyticsBound === '1') return;
-      el.dataset.analyticsBound = '1';
-      const eventName = el.getAttribute('data-analytics-click');
-      if (!eventName) return;
-      el.addEventListener('click', () => sendEvent(eventName));
-    });
-  }
-
-  function bindContactView() {
-    const contact = document.getElementById('contact');
-    if (!contact || contact.dataset.analyticsViewBound === '1') return;
-    contact.dataset.analyticsViewBound = '1';
-
+  const contactSection = document.getElementById('contact');
+  if (contactSection) {
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting || entry.intersectionRatio < 0.5) continue;
-          sendEvent(analyticsEvents.contactSectionView);
+        if (entries.some((entry) => entry.isIntersecting)) {
+          send(analyticsEvents.contactSectionView);
           observer.disconnect();
-          break;
         }
       },
-      { threshold: [0.5] },
+      { threshold: 0.5 },
     );
-    observer.observe(contact);
+    observer.observe(contactSection);
   }
-
-  function initAnalytics() {
-    bindClickTracking();
-    bindContactView();
-  }
-
-  initAnalytics();
-  document.addEventListener('astro:page-load', initAnalytics);
 </script>

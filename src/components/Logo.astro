@@ -1,0 +1,36 @@
+---
+import Paw from '../assets/paw.svg';
+import { site } from '../content/site';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<a class:list={['logo', className]} href="#top">
+  <Paw class="paw" aria-hidden="true" focusable="false" />
+  <span>{site.name}</span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 700 21px/1 var(--font-jp);
+    letter-spacing: 0.02em;
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .paw {
+    position: relative;
+    top: -1px;
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+</style>

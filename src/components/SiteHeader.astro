@@ -1,85 +1,227 @@
 ---
-import PawPrint from './PawPrint.astro';
 import { analyticsEvents } from '../lib/analytics-events';
-import { brand, navItems } from '../content/site';
+import { navItems } from '../content/site';
+import Logo from './Logo.astro';
 ---
 
-<a
-  href="#main-content"
-  class="sr-only leading-snug focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-slate-900 focus:shadow-lg focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-sky-800"
->
-  メインコンテンツへスキップ
-</a>
-
-<header
-  id="site-header"
-  class="group sticky top-0 z-40 border-b border-slate-200/75 bg-white/90 shadow-[0_1px_0_0_rgb(15_23_42/0.04)] backdrop-blur-md transition-[box-shadow] duration-200 ease-out supports-[backdrop-filter]:bg-white/78 motion-reduce:transition-none data-[compact]:shadow-[0_1px_0_0_rgb(15_23_42/0.06)]"
->
-  <div
-    class="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-2.5 transition-[padding,gap] duration-200 ease-out motion-reduce:transition-none sm:gap-7 sm:px-6 sm:py-[1.125rem] group-data-[compact]:gap-2 group-data-[compact]:px-3 group-data-[compact]:py-1.5 group-data-[compact]:sm:gap-5 group-data-[compact]:sm:px-5 group-data-[compact]:sm:py-2"
-  >
-    <a
-      href="#hero"
-      class="inline-flex shrink-0 items-center gap-1.5 rounded-lg text-base font-semibold leading-snug tracking-tight text-slate-900 outline-none ring-sky-800/30 transition-[color,font-size,gap] duration-200 ease-out hover:text-sky-950 motion-reduce:transition-none sm:gap-2 sm:text-lg group-data-[compact]:gap-1 group-data-[compact]:text-sm group-data-[compact]:sm:gap-1.5 group-data-[compact]:sm:text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800"
+<header class="header" id="top" data-header>
+  <div class="inner">
+    <Logo class="header-logo" />
+    <button
+      class="menu-button"
+      type="button"
+      aria-expanded="false"
+      aria-controls="global-nav"
+      data-menu-button
     >
-      <span class="text-slate-500 opacity-[0.55]" aria-hidden="true">
-        <PawPrint class="h-[1.125rem] w-[1.125rem] sm:h-5 sm:w-5" />
-      </span>
-      {brand.name}
-    </a>
-    <nav aria-label="ページ内リンク" class="min-w-0 flex-1 sm:flex-none">
-      <ul
-        class="flex flex-wrap items-center justify-end gap-x-1 gap-y-1 text-sm font-medium leading-snug text-slate-600 transition-[gap] duration-200 ease-out motion-reduce:transition-none sm:gap-x-4 sm:gap-y-2 md:gap-x-5 group-data-[compact]:gap-x-px group-data-[compact]:gap-y-px group-data-[compact]:sm:gap-x-3 group-data-[compact]:sm:gap-y-1 group-data-[compact]:md:gap-x-4"
-      >
-        {
-          navItems.map((item) => {
-            const isContact = item.href === '#contact';
-            return (
-              <li>
-                <a
-                  href={item.href}
-                  data-analytics-click={isContact ? analyticsEvents.navContactClick : undefined}
-                  class:list={[
-                    'inline-flex min-h-9 items-center justify-center rounded-md px-2 py-1.5 text-sm outline-none transition-[padding,min-height,font-size] duration-200 ease-out motion-reduce:transition-none sm:min-h-0 sm:justify-start sm:rounded-lg sm:px-2.5 sm:py-1.5 group-data-[compact]:min-h-8 group-data-[compact]:px-1.5 group-data-[compact]:py-1 group-data-[compact]:text-[0.8125rem] group-data-[compact]:sm:min-h-0 group-data-[compact]:sm:px-2 group-data-[compact]:sm:py-1 group-data-[compact]:sm:text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800',
-                    isContact
-                      ? 'font-semibold text-sky-900 ring-1 ring-sky-200/90 bg-sky-50/90 hover:bg-sky-100'
-                      : 'hover:bg-slate-100 hover:text-sky-950',
-                  ]}
-                >
-                  {item.label}
-                </a>
-              </li>
-            );
-          })
-        }
-      </ul>
+      <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" focusable="false">
+        <path d="M0 1h18M0 6h18M0 11h18" stroke="currentColor" stroke-width="1.6"></path>
+      </svg>
+      <span data-menu-label>メニュー</span>
+    </button>
+    <nav class="nav" id="global-nav" aria-label="メイン">
+      {navItems.map((item) =>
+        item.href === '#contact' ? (
+          <a
+            class="nav-contact"
+            href={item.href}
+            data-analytics-click={analyticsEvents.navContactClick}
+          >
+            {item.label}
+          </a>
+        ) : (
+          <a href={item.href}>{item.label}</a>
+        ),
+      )}
     </nav>
   </div>
 </header>
 
 <script>
-  const SCROLL_COMPACT_PX = 24;
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const button = header.querySelector<HTMLButtonElement>('[data-menu-button]')!;
+  const label = header.querySelector<HTMLElement>('[data-menu-label]')!;
 
-  function syncHeaderCompact() {
-    const header = document.getElementById('site-header');
-    if (!header) return;
-    const y = window.scrollY || document.documentElement.scrollTop;
-    if (y > SCROLL_COMPACT_PX) header.setAttribute('data-compact', '');
-    else header.removeAttribute('data-compact');
+  const setOpen = (open: boolean) => {
+    header.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? '閉じる' : 'メニュー';
+  };
+
+  button.addEventListener('click', () => setOpen(!header.classList.contains('is-open')));
+  for (const link of header.querySelectorAll('.nav a')) {
+    link.addEventListener('click', () => setOpen(false));
   }
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && header.classList.contains('is-open')) {
+      setOpen(false);
+      button.focus();
+    }
+  });
 
-  let scheduled = false;
-  function onScroll() {
-    if (scheduled) return;
-    scheduled = true;
-    requestAnimationFrame(() => {
-      scheduled = false;
-      syncHeaderCompact();
-    });
+  // ヒーローを過ぎたら白い背景のヘッダーに切り替える
+  const hero = document.querySelector('[data-hero]');
+  if (hero) {
+    new IntersectionObserver(
+      ([entry]) => header.classList.toggle('is-solid', !entry!.isIntersecting),
+      { rootMargin: '-80px 0px 0px 0px' },
+    ).observe(hero);
+  } else {
+    header.classList.add('is-solid');
   }
-
-  syncHeaderCompact();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  document.addEventListener('astro:page-load', syncHeaderCompact);
 </script>
+
+<style>
+  @reference "../styles/global.css";
+
+  .header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 20;
+    height: var(--header-h);
+    transition:
+      background-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .header.is-solid,
+  .header.is-open {
+    background: var(--color-paper);
+    box-shadow: 0 1px 0 var(--color-line);
+  }
+
+  .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    padding-inline: var(--edge-wide);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .nav a {
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .nav a:hover {
+    color: var(--color-blue);
+  }
+
+  .nav .nav-contact {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 22px;
+    border: 1px solid var(--color-blue);
+    background: var(--color-blue);
+    color: #fff;
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .nav .nav-contact:hover {
+    background: var(--color-blue-deep);
+    color: #fff;
+  }
+
+  .menu-button {
+    display: none;
+  }
+
+  /* ヒーロー写真の上にいる間は白い文字にする */
+  .header:not(.is-solid):not(.is-open) :global(.header-logo),
+  .header:not(.is-solid):not(.is-open) .nav a:not(.nav-contact),
+  .header:not(.is-solid):not(.is-open) .menu-button {
+    color: #fff;
+  }
+
+  .header:not(.is-solid):not(.is-open) :global(.header-logo .paw) {
+    filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.6));
+  }
+
+  .header:not(.is-solid):not(.is-open) .nav .nav-contact {
+    border-color: rgb(255 255 255 / 0.85);
+    background: transparent;
+  }
+
+  .header:not(.is-solid):not(.is-open) .nav .nav-contact:hover {
+    background: #fff;
+    color: var(--color-ink);
+  }
+
+  @media (width < theme(--breakpoint-pc)) {
+    .nav {
+      display: none;
+    }
+
+    .menu-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      margin-right: -10px;
+      padding: 0 10px;
+      border: 0;
+      background: none;
+      color: var(--color-ink);
+      font: 500 14px/1 var(--font-jp);
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+
+    .is-open .nav {
+      position: fixed;
+      inset: var(--header-h) 0 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      padding: 12px var(--gutter);
+      overflow-y: auto;
+      background: var(--color-paper);
+      font-size: 20px;
+    }
+
+    .is-open .nav a {
+      width: 100%;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    .is-open .nav .nav-contact {
+      justify-content: center;
+      height: 56px;
+      margin-top: 28px;
+      border: 0;
+      font-size: 16px;
+    }
+
+    /* スマホの写真は空が明るいため、ロゴとメニューは濃い文字に白い光彩をつける */
+    .header:not(.is-solid):not(.is-open) :global(.header-logo),
+    .header:not(.is-solid):not(.is-open) .menu-button {
+      color: var(--color-ink);
+      text-shadow:
+        0 0 6px #fff,
+        0 0 12px rgb(255 255 255 / 0.9),
+        0 0 2px #fff;
+    }
+
+    .header:not(.is-solid):not(.is-open) .menu-button svg {
+      filter: drop-shadow(0 0 3px rgb(255 255 255 / 0.9));
+    }
+
+    .header:not(.is-solid):not(.is-open) :global(.header-logo .paw) {
+      filter: none;
+    }
+  }
+</style>
