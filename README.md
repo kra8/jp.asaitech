@@ -26,8 +26,7 @@ Astro で書いた 1 ページの静的サイトを、GitHub Actions でビル�
 2. リポジトリを取得して、ツールと依存パッケージを入れる
 
 ```sh
-git clone https://github.com/kra8/jp.asaitech.git
-cd jp.asaitech
+# リポジトリを clone したディレクトリで
 mise trust       # 初回のみ。mise.toml を信頼する
 mise install     # mise.toml に書かれた Node.js と pnpm を入れる
 mise run install # pnpm-lock.yaml どおりに依存パッケージを入れる

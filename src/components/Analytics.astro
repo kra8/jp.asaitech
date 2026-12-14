@@ -12,6 +12,8 @@ const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID?.trim() ?? '';
     <script is:inline data-ga-id={gaId}>
       window.dataLayer = window.dataLayer || [];
       window.__asaitechGtag = function () {
+        // gtag.js は配列ではなく arguments オブジェクトを受け取る必要がある
+        // eslint-disable-next-line prefer-rest-params
         window.dataLayer.push(arguments);
       };
       window.__asaitechGtag('js', new Date());

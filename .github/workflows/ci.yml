@@ -18,12 +18,12 @@ jobs:
     name: Format, lint, typecheck, build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@__CHECKOUT__
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@__MISE_ACTION__
+      - uses: jdx/mise-action@v5
         with:
-          version: __MISE__
+          version: 2026.12.8
       - run: mise run install
       - run: mise run check
 
@@ -31,12 +31,12 @@ jobs:
     name: E2E
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@__CHECKOUT__
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@__MISE_ACTION__
+      - uses: jdx/mise-action@v5
         with:
-          version: __MISE__
+          version: 2026.12.8
       - run: mise run install
       - run: mise exec -- playwright install --with-deps chromium
       - run: mise run test:e2e
