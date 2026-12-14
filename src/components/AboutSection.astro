@@ -1,45 +1,500 @@
 ---
-import { Image } from 'astro:assets';
-import Section from './Section.astro';
-import { about } from '../content/site';
-import dogPhoto from '../assets/asai-dog.png';
+import { about, business, contact, externalLinks } from '../content/site';
+import { analyticsEvents } from '../lib/analytics-events';
+import Photo from './Photo.astro';
+import SectionTitle from './SectionTitle.astro';
 
-const paragraphClass =
-  'm-0 text-pretty text-base leading-readable text-slate-600 md:text-lg md:leading-readable-lg';
+const { photos } = about;
+const links = [externalLinks.github, externalLinks.zenn];
 ---
 
-<Section id="about" title={about.title} lead={about.lead}>
-  <div
-    class="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-12 xl:gap-14"
-  >
-    <div
-      class="flex min-w-0 flex-1 flex-col gap-6 md:gap-7"
-      data-stagger-children
-    >
-      {about.paragraphs.map((p) => (
-        <p class={paragraphClass}>{p}</p>
-      ))}
+<section class="about" id="about" aria-labelledby="about-heading">
+  <div class="container-page">
+    <div class="profile">
+      <div class="head reveal">
+        <SectionTitle id="about-heading" en="About" ja="プロフィール" />
+        <p class="who">
+          <span class="role">{about.role}</span>
+          <span class="name">{about.name}</span>
+          <span class="roman" lang="en">{about.nameRoman}</span>
+        </p>
+        <p class="lead">{about.lead}</p>
+      </div>
+
+      <Photo
+        class="portrait reveal"
+        photo={photos.portrait}
+        widths={[480, 664]}
+        sizes="(max-width: 900px) 100vw, 45vw"
+      />
+
+      <div class="text text-1 reveal">
+        {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+
+      <Photo
+        class="pet pet-tsurara reveal"
+        photo={photos.tsurara}
+        widths={[320, 480, 886]}
+        sizes="(max-width: 900px) 50vw, 20vw"
+      />
+      <Photo
+        class="pet pet-mizore reveal"
+        photo={photos.mizore}
+        widths={[320, 480, 840]}
+        sizes="(max-width: 900px) 40vw, 16vw"
+      />
+
+      <div class="text text-2 reveal">
+        {about.paragraphsAfter.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
     </div>
 
-    <figure
-      class="motion-safe:transition-opacity motion-safe:duration-500 mx-auto w-full max-w-[min(100%,280px)] shrink-0 lg:mx-0 lg:w-[220px] lg:max-w-none xl:w-[240px]"
-    >
-      <div
-        class="overflow-hidden rounded-2xl shadow-[0_12px_40px_rgb(15_23_42_/_.09)] ring-1 ring-slate-200/90 motion-safe:lg:hover:-translate-y-0.5 motion-safe:transition-transform motion-safe:duration-300"
-      >
-        <Image
-          src={dogPhoto}
-          alt={about.photo.alt}
-          widths={[280, 440, 520]}
-          sizes="(max-width: 1023px) min(90vw, 280px), 220px"
-          class="aspect-[4/3] h-auto w-full object-cover"
-          loading="lazy"
-          decoding="async"
-        />
+    <div class="skills reveal">
+      <div>
+        <p class="skills-label" lang="en">Expertise</p>
+        <ul class="expertise">
+          {about.expertise.map((item) => <li>{item}</li>)}
+        </ul>
       </div>
-      <figcaption class="mt-3 text-center text-xs leading-normal text-slate-500 lg:text-left">
-        {about.photo.caption}
-      </figcaption>
-    </figure>
+      <div>
+        <p class="skills-label" lang="en">Technology</p>
+        <dl class="technology" lang="en">
+          {
+            about.technology.map(({ area, items }) => (
+              <div>
+                <dt>{area}</dt>
+                <dd>{items}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="links">
+          {
+            links.map((link) => (
+              <a href={link.url} target="_blank" rel="noopener" lang="en">
+                {link.label}
+                <i aria-hidden="true">↗</i>
+                <span class="sr-only">（新しいタブで開きます）</span>
+              </a>
+            ))
+          }
+        </p>
+      </div>
+    </div>
+
+    <div class="business reveal">
+      <h3>{business.heading}</h3>
+      <dl>
+        <div>
+          <dt>屋号</dt>
+          <dd>{business.tradeName}</dd>
+        </div>
+        <div>
+          <dt>事業形態</dt>
+          <dd>{business.type}</dd>
+        </div>
+        <div>
+          <dt>代表</dt>
+          <dd>{business.representative}</dd>
+        </div>
+        <div>
+          <dt>所在地</dt>
+          <dd>{business.address}</dd>
+        </div>
+        <div>
+          <dt>連絡先</dt>
+          <dd>
+            <a href={`mailto:${contact.email}`} data-analytics-click={analyticsEvents.mailtoClick}>
+              {contact.email}
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt>登録番号</dt>
+          <dd>
+            <span lang="en">{business.invoiceRegistrationNumber}</span>
+            <small>{business.invoiceRegistrationLabel}</small>
+          </dd>
+        </div>
+        <div class="wide">
+          <dt>事業内容</dt>
+          <dd>{business.activities.join('／')}</dd>
+        </div>
+      </dl>
+    </div>
   </div>
-</Section>
+</section>
+
+<style>
+  @reference "../styles/global.css";
+
+  .about {
+    padding: 150px 0 200px;
+  }
+
+  .profile {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      'portrait head'
+      'portrait text1'
+      'pets text2';
+    align-items: start;
+    column-gap: 112px;
+  }
+
+  .head {
+    grid-area: head;
+  }
+
+  .who {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 72px 0 0;
+  }
+
+  .role {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--color-sub);
+  }
+
+  .name {
+    margin-top: 14px;
+    font-size: clamp(44px, 4vw, 58px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.14em;
+  }
+
+  .roman {
+    margin-top: 16px;
+    font: 400 13px/1 var(--font-lat);
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--color-blue);
+  }
+
+  .lead {
+    max-width: 15em;
+    margin: 44px 0 0;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.7;
+    letter-spacing: 0.04em;
+  }
+
+  /* 写真は Photo コンポーネントのルート（figure）に、比率・トリミング・配置を指定する */
+  .profile :global(.portrait) {
+    --ratio: 4 / 5;
+    --position: 50% 60%;
+    grid-area: portrait;
+    margin-left: calc(-1 * var(--edge));
+  }
+
+  .profile :global(.portrait figcaption) {
+    padding-left: var(--edge);
+  }
+
+  .profile :global(.pet) {
+    --ratio: 4 / 5;
+    grid-area: pets;
+  }
+
+  .profile :global(.pet-tsurara) {
+    --position: 50% 40%;
+    justify-self: start;
+    width: 52%;
+    margin-top: 96px;
+  }
+
+  .profile :global(.pet-mizore) {
+    --position: 66% 50%;
+    justify-self: end;
+    width: 42%;
+    margin-top: 200px;
+  }
+
+  .text {
+    max-width: 34em;
+  }
+
+  .text p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 2.05;
+    letter-spacing: 0.03em;
+  }
+
+  .text p + p {
+    margin-top: 1.2em;
+  }
+
+  .text-1 {
+    grid-area: text1;
+    margin-top: 40px;
+  }
+
+  .text-2 {
+    grid-area: text2;
+    margin-top: 88px;
+  }
+
+  .skills {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 112px;
+    margin-top: 128px;
+    padding-top: 40px;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .skills-label {
+    margin: 0;
+    font: 500 13px/1 var(--font-lat);
+    letter-spacing: 0.04em;
+    color: var(--color-blue);
+  }
+
+  .expertise {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 28px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .expertise li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+  }
+
+  .expertise li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.8em;
+    width: 8px;
+    height: 1px;
+    background: var(--color-blue);
+  }
+
+  .technology {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: start;
+    column-gap: 44px;
+    margin: 24px 0 0;
+  }
+
+  .technology dt {
+    font: 500 11px/1 var(--font-lat);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-sub);
+  }
+
+  .technology dd {
+    margin: 10px 0 0;
+    font: 500 16px/1.4 var(--font-lat);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .links {
+    display: flex;
+    gap: 28px;
+    margin: 36px 0 0;
+  }
+
+  .links a {
+    padding-bottom: 5px;
+    border-bottom: 1px solid currentColor;
+    font: 500 15px/1 var(--font-lat);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .links a:hover {
+    color: var(--color-blue);
+  }
+
+  .links i {
+    margin-left: 6px;
+    font-size: 12px;
+    font-style: normal;
+    color: var(--color-blue);
+  }
+
+  .business {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 112px;
+    margin-top: 64px;
+    padding-top: 36px;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .business h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+  }
+
+  .business dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 40px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .business dl > div {
+    display: flex;
+    gap: 20px;
+  }
+
+  .business .wide {
+    grid-column: 1 / -1;
+  }
+
+  .business dt {
+    flex: none;
+    width: 4.5em;
+    font-size: 13px;
+    line-height: 1.95;
+    color: var(--color-sub);
+  }
+
+  .business dd {
+    margin: 0;
+  }
+
+  .business small {
+    display: block;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--color-sub);
+  }
+
+  .business a {
+    color: var(--color-blue);
+  }
+
+  @media (width < theme(--breakpoint-pc)) {
+    .about {
+      padding: 72px 0 96px;
+    }
+
+    .profile {
+      grid-template-columns: 1fr;
+      grid-template-rows: none;
+      grid-template-areas: 'head' 'portrait' 'text1' 'pets' 'text2';
+    }
+
+    .profile :global(.portrait) {
+      margin: 48px calc(-1 * var(--gutter)) 0;
+    }
+
+    .profile :global(.portrait figcaption) {
+      padding-left: var(--gutter);
+    }
+
+    .profile :global(.pet-tsurara) {
+      --ratio: 5 / 6;
+      width: 50%;
+      margin-top: 40px;
+    }
+
+    .profile :global(.pet-mizore) {
+      width: 40%;
+      margin-top: 96px;
+    }
+
+    .who {
+      margin-top: 40px;
+    }
+
+    .name {
+      font-size: 40px;
+    }
+
+    .lead {
+      margin-top: 22px;
+      font-size: 19px;
+    }
+
+    .text p {
+      font-size: 15px;
+      line-height: 2;
+    }
+
+    .text-1 {
+      margin-top: 32px;
+    }
+
+    .text-2 {
+      margin-top: 28px;
+    }
+
+    .skills {
+      grid-template-columns: 1fr;
+      row-gap: 40px;
+      margin-top: 64px;
+      padding-top: 32px;
+    }
+
+    .expertise {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .expertise li {
+      font-size: 14px;
+    }
+
+    .technology {
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 20px;
+      margin-top: 18px;
+    }
+
+    .technology dd {
+      margin-top: 8px;
+      font-size: 15px;
+    }
+
+    .links {
+      margin-top: 28px;
+    }
+
+    .business {
+      grid-template-columns: 1fr;
+      row-gap: 20px;
+      margin-top: 48px;
+      padding-top: 28px;
+    }
+
+    .business dl {
+      grid-template-columns: 1fr;
+      row-gap: 6px;
+      font-size: 13.5px;
+    }
+
+    .business dt {
+      width: 4.8em;
+      font-size: 12.5px;
+    }
+  }
+</style>

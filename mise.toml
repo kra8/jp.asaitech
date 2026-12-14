@@ -1,0 +1,50 @@
+# 開発環境の正本。Node.js と pnpm のバージョン、主要なタスクはここで管理する。
+# 使い方は README.md の「開発」を参照。
+
+[tools]
+node = "__NODE__"
+pnpm = "__PNPM__"
+
+[env]
+_.path = ["{{config_root}}/node_modules/.bin"]
+
+[tasks.install]
+description = "依存パッケージをインストールする（lockfile どおり）"
+run = "pnpm install --frozen-lockfile"
+
+[tasks.dev]
+description = "開発サーバーを起動する"
+run = "astro dev"
+
+[tasks.build]
+description = "dist/ に本番ビルドを出力する"
+run = "astro build"
+
+[tasks.preview]
+description = "ビルド結果をローカルで配信する"
+run = "astro preview"
+
+[tasks.format]
+description = "コードを整形する"
+run = "prettier --write ."
+
+[tasks."format:check"]
+description = "整形されていないファイルがないか確認する"
+run = "prettier --check ."
+
+[tasks.lint]
+description = "ESLint で静的解析する"
+run = "eslint ."
+
+[tasks.typecheck]
+description = "astro check で型チェックする"
+run = "astro check"
+
+[tasks."test:e2e"]
+description = "ビルド結果に対してブラウザで E2E テストを行う"
+depends = ["build"]
+run = "playwright test"
+
+[tasks.check]
+description = "PR で行う確認をまとめて実行する（整形・Lint・型・ビルド）"
+depends = ["format:check", "lint", "typecheck", "build"]
